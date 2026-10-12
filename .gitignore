@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Build/test artifacts
+build/
+dist/
+*.log
+*.tmp
+*.swp
+
+# RTL simulation artifacts
+*.vcd
+*.fst
+*.wlf
+*.jou
+*.pb
+xsim.dir/
+work/
+transcript
+
+# Vivado artifacts
+.vivado/
+.cache/
+.Xil/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.gen/
+*.str
+*.dcp
+*.bit
+*.ltx
+*.rpt
+
+# IDE/editor
+.vscode/
+.idea/
+.DS_Store
+
+# OS
+Thumbs.db
