@@ -78,6 +78,29 @@ Tool availability may vary during development.
 8. **Synthesize and implement:** Evaluate resource utilization and timing in Vivado.
 9. **Test on hardware:** Program the target FPGA and validate recognition using known test images.
 
+### Training and exporting weights
+
+The training script uses the 784–32–10 architecture described above and saves
+the floating-point model parameters and MNIST test vectors for the FPGA
+reference flow. Install TensorFlow and NumPy, then run it from the `python`
+directory:
+
+```powershell
+cd python
+python train_model.py
+```
+
+The MNIST dataset is downloaded by Keras on the first run. The script writes:
+
+- `mnist_784_32_10.keras`: the trained Keras model.
+- `W1.npy`, `b1.npy`, `W2.npy`, and `b2.npy`: floating-point weights and biases.
+- `x_test.npy` and `y_test.npy`: normalized test inputs and labels.
+- `baseline_accuracy.csv`: TensorFlow version, training settings, and test metrics.
+
+The dense-layer arrays have shapes `(784, 32)`, `(32,)`, `(32, 10)`, and
+`(10,)`, respectively. Quantization is intentionally handled by a later
+stage of the FPGA reference flow.
+
 ## Verification and Evaluation
 
 The design will be evaluated at multiple levels:
@@ -160,4 +183,3 @@ Potential extensions include:
 ## License
 
 A license has not yet been specified. Add an appropriate open-source license before distributing the project for reuse.
-

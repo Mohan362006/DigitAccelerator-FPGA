@@ -1,0 +1,7 @@
+metric,value
+tensorflow_version,2.21.0
+epochs,10
+batch_size,128
+validation_split,0.1
+test_accuracy,0.9584000110626221
+test_loss,0.14754384756088257
