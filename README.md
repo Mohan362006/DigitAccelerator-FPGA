@@ -183,3 +183,37 @@ Potential extensions include:
 ## License
 
 A license has not yet been specified. Add an appropriate open-source license before distributing the project for reuse.
+
+## Numerical Format (Frozen)
+
+All weights, biases, and activations use 8-bit signed fixed-point.
+
+| Component | Format | Scale | Range | Notes |
+|-----------|--------|-------|-------|-------|
+| Input pixels | Q1.7 | 128 | 0 to 0.992 | MNIST normalised to [0,1] |
+| W1 (hidden weights) | Q1.7 | 128 | -1.0 to 0.992 | 0 clipping events |
+| b1 (hidden biases) | Q1.7 | 128 | -1.0 to 0.992 | 0 clipping events |
+| Hidden activations | Q5.2 | 4 | -32 to 31.75 | Required (Q1.7 overflows) |
+| W2 (output weights) | Q1.6 | 64 | -2.0 to 1.984 | Avoids 5 clipping events |
+| b2 (output biases) | Q1.6 | 64 | -2.0 to 1.984 | 0 clipping events |
+| Layer 2 accumulator | int32 | — | — | Argmax directly, no rescale |
+
+### Deviations from Procedure Document (Revision 1.0)
+
+The procedure assumed Q1.7 for hidden activations. Measurement showed hidden
+activations reach 17.2 (float), which exceeds Q1.7 range. Corrected to Q5.2.
+
+The procedure also specified scale 128 for W2. Testing showed 5 clipping events
+at 128. Corrected to scale 64 (Q1.6) with zero clipping.
+
+### Hardware Implications
+
+- Inter-layer right-shift: `>> 12` (not `>> 7`)
+- Layer 2 bias multiplier: `× 4` (not `× 128`)
+- All scales are powers of two → bit-shifts, no multipliers
+
+### Quantised Accuracy
+
+- Float32 baseline: 95.84%
+- Q1.7 (128) uniform: 95.60% with 5 clipping events
+- **Frozen convention (128, 64): 95.90% with 0 clipping events**
