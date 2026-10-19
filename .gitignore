@@ -1,4 +1,4 @@
-# Virtual environment
+ # Virtual environment
 .venv/
 venv/
 env/
@@ -20,3 +20,31 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# ==========================================
+# VIVADO GENERATED FILES (CRITICAL TO IGNORE)
+# ==========================================
+# Temporary build directories
+*.runs/
+*.cache/
+*.hw/
+*.sim/
+*.srcs/
+*.gen/
+*.ip_user_files/
+.Xil/
+
+# Vivado log and journal files
+*.jou
+*.log
+*.str
+vivado*.log
+vivado*.jou
+
+# Vivado project file (contains local absolute paths, breaks on teammates' PCs)
+*.xpr
+
+# Compiled artifacts (Bitstreams and checkpoints)
+# NOTE: If you want to save your final .bit file later, we will force-add it manually.
+*.bit
+*.dcp
