@@ -1,30 +1,28 @@
- # Virtual environment
+# ==========================================
+# PYTHON & VIRTUAL ENVIRONMENT
+# ==========================================
 .venv/
 venv/
 env/
-
-# Python cache
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
-
-# Jupyter
 .ipynb_checkpoints/
 
-# OS
+# ==========================================
+# OS & IDE
+# ==========================================
+.vscode/
+.idea/
 desktop.ini
 .DS_Store
 Thumbs.db
 
-# IDE
-.vscode/
-.idea/
-
 # ==========================================
-# VIVADO GENERATED FILES (CRITICAL TO IGNORE)
+# VIVADO PROJECT & TEMPORARY FOLDERS
 # ==========================================
-# Temporary build directories
+*.xpr
 *.runs/
 *.cache/
 *.hw/
@@ -33,18 +31,19 @@ Thumbs.db
 *.gen/
 *.ip_user_files/
 .Xil/
+xsim.dir/
 
-# Vivado log and journal files
-*.jou
-*.log
-*.str
+# ==========================================
+# VIVADO AUTOMATIC JUNK
+# ==========================================
 vivado*.log
 vivado*.jou
-
-# Vivado project file (contains local absolute paths, breaks on teammates' PCs)
-*.xpr
-
-# Compiled artifacts (Bitstreams and checkpoints)
-# NOTE: If you want to save your final .bit file later, we will force-add it manually.
-*.bit
+usage_statistics_webtalk*
+*.str
 *.dcp
+
+# ==========================================
+# SIMULATION DATABASES (Huge)
+# ==========================================
+*.vcd
+*.wdb
