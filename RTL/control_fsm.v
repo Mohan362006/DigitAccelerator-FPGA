@@ -118,9 +118,20 @@ module control_fsm (
                     end
                 end
 
-                FINISH: state <= IDLE;
-                default: state <= IDLE;
+                    FINISH: begin
+                    layer_sel <= 1'b0; 
+                    state     <= IDLE;
+                end
+
+                
+                default: begin
+                    layer_sel    <= 1'b0;
+                    compute_wait <= 1'b0;
+                    state        <= IDLE;
+                end
+
             endcase
+                    
         end
     end
 
