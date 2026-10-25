@@ -1,35 +1,23 @@
-
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 19.10.2026 19:50:07
-// Design Name: 
-// Module Name: uart_rx
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
-
 `timescale 1ns / 1ps
+
+// UART receiver for 8N1 frames:
+//   1 start bit (low), 8 data bits (LSB first), 1 stop bit (high).
+//
+// Timing fix compared with the supplied version:
+// After START validates the start bit at its midpoint, DATA must wait
+// ONE bit period before sampling data bit 0. Waiting 1.5 additional
+// bit periods would sample the wrong bit.
+//
+// CLK_PER_BIT should be >= 2 and <= 65535 with this 16-bit counter.
 
 module uart_rx #(
     parameter CLK_PER_BIT = 868
 )(
-    input  wire clk,
-    input  wire rst,
-    input  wire rx_line,
+    input  wire       clk,
+    input  wire       rst,
+    input  wire       rx_line,
     output reg  [7:0] rx_data,
-    output reg  rx_valid
+    output reg        rx_valid
 );
 
     localparam IDLE  = 2'd0;
@@ -37,19 +25,20 @@ module uart_rx #(
     localparam DATA  = 2'd2;
     localparam STOP  = 2'd3;
 
-    localparam HALF_BIT_DELAY = CLK_PER_BIT + (CLK_PER_BIT / 2); // 1302
+    // Half a bit period, used to validate the start bit near its centre.
+    localparam START_BIT_CHECK = CLK_PER_BIT / 2;
 
-    // Synchronizer registers
+    // Two-flop synchronizer and delayed sample for falling-edge detection.
     reg rx_sync1;
     reg rx_sync2;
     reg rx_sync2_prev;
 
-    reg [1:0] state;
+    reg [1:0]  state;
     reg [15:0] clk_count;
-    reg [2:0] bit_index;
-    reg [7:0] data_reg;
+    reg [2:0]  bit_index;
+    reg [7:0]  data_reg;
 
-    // Two-flip-flop synchronizer + edge detector
+    // Synchronize the asynchronous UART input to clk.
     always @(posedge clk) begin
         if (rst) begin
             rx_sync1      <= 1'b1;
@@ -62,6 +51,7 @@ module uart_rx #(
         end
     end
 
+    // UART receive state machine.
     always @(posedge clk) begin
         if (rst) begin
             state     <= IDLE;
@@ -71,26 +61,30 @@ module uart_rx #(
             rx_data   <= 8'd0;
             rx_valid  <= 1'b0;
         end else begin
-            rx_valid <= 1'b0; // One-cycle pulse
+            // Default: rx_valid is a one-clock pulse.
+            rx_valid <= 1'b0;
 
             case (state)
                 IDLE: begin
                     clk_count <= 16'd0;
                     bit_index <= 3'd0;
-                    // Detect falling edge
+
+                    // Detect a high-to-low transition on synchronized input.
                     if (rx_sync2_prev && !rx_sync2) begin
                         state <= START;
                     end
                 end
 
                 START: begin
-                    // Verify the start bit at the middle (1.5 bit periods)
-                    if (clk_count == HALF_BIT_DELAY - 1) begin
+                    // Validate the start bit at approximately its midpoint.
+                    if (clk_count == START_BIT_CHECK - 1) begin
                         clk_count <= 16'd0;
+
                         if (rx_sync2 == 1'b0) begin
-                            state <= DATA; // Valid start bit
+                            state <= DATA;
                         end else begin
-                            state <= IDLE; // False start (glitch)
+                            // Reject a short low glitch / false start.
+                            state <= IDLE;
                         end
                     end else begin
                         clk_count <= clk_count + 1'b1;
@@ -98,11 +92,14 @@ module uart_rx #(
                 end
 
                 DATA: begin
-                    // Sample data bits every 1.0 bit period (868 cycles)
+                    // START has already consumed half a bit period.
+                    // Wait one full bit period to sample data bit 0 at
+                    // about 1.5 bit periods after the falling start edge.
+                    // Then sample every remaining bit one bit period apart.
                     if (clk_count == CLK_PER_BIT - 1) begin
                         clk_count <= 16'd0;
                         data_reg[bit_index] <= rx_sync2;
-                        
+
                         if (bit_index == 3'd7) begin
                             state <= STOP;
                         end else begin
@@ -114,12 +111,13 @@ module uart_rx #(
                 end
 
                 STOP: begin
-                    // Wait 1 bit period for the stop bit
+                    // From the centre of data bit 7, wait one bit period
+                    // to sample the stop bit near its centre.
                     if (clk_count == CLK_PER_BIT - 1) begin
                         clk_count <= 16'd0;
                         state <= IDLE;
-                        
-                        // Only accept the frame if the stop bit is high
+
+                        // Accept only a valid high stop bit.
                         if (rx_sync2 == 1'b1) begin
                             rx_data  <= data_reg;
                             rx_valid <= 1'b1;
@@ -129,8 +127,13 @@ module uart_rx #(
                     end
                 end
 
-                default: state <= IDLE;
+                default: begin
+                    state     <= IDLE;
+                    clk_count <= 16'd0;
+                    bit_index <= 3'd0;
+                end
             endcase
         end
     end
+
 endmodule
