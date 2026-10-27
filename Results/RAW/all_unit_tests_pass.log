@@ -1191,3 +1191,34 @@ $finish called at time : 55250 ns : File "C:/VivadoProjects/mnist_accelerator/mn
 ================================================================================
                             END OF UNIT TEST LOGS
 ================================================================================
+
+
+
+
+TEST 1: initialization and reset
+Image loaded: 784 bytes
+TEST 2: golden image inference
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_mnist_top_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+launch_simulation: Time (s): cpu = 00:00:05 ; elapsed = 00:00:09 . Memory (MB): peak = 1914.438 ; gain = 0.000
+run all
+FSM busy asserted during inference
+UART TX byte 1: 0x07
+UART TX byte 2: 0x63
+UART TX byte 3: 0x94
+nference cycle count: 25492
+TEST 3: seven-segment and LED completion outputs
+TEST 4: sequential inference and UART lockout
+UART TX byte 4: 0x07
+UART TX byte 5: 0x63
+UART TX byte 6: 0x94
+nference cycle count: 25492
+TEST 5: mid-computation reset and recovery
+UART TX byte 7: 0x07
+UART TX byte 8: 0x63
+UART TX byte 9: 0x94
+nference cycle count: 25492
+ALL MNIST TOP TESTS PASSED
+$finish called at time : 273856595 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_mnist_top.v" Line 288
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:00:21 . Memory (MB): peak = 1914.438 ; gain = 0.000
+
