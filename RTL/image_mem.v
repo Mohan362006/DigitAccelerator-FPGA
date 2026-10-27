@@ -1,25 +1,3 @@
-
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 19.10.2026 19:33:30
-// Design Name: 
-// Module Name: image_mem
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
-
 `timescale 1ns / 1ps
 
 module image_mem (
@@ -31,10 +9,11 @@ module image_mem (
     output reg  signed [7:0] data_out
 );
 
-    reg signed [7:0] mem [0:783];
+    // FORCE VIVADO TO USE BLOCK RAM
+    (* ram_style = "block" *) reg signed [7:0] mem [0:783];
 
     initial begin
-        $readmemh("image_0.mem", mem); // Default for simulation
+        $readmemh("image_0.mem", mem);
     end
 
     always @(posedge clk) begin

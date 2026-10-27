@@ -3,8 +3,8 @@
 // Self-checking integration testbench for mnist_top.
 module tb_mnist_top;
 
-    localparam integer CLK_PERIOD_NS = 10;
-    localparam integer CLK_PER_BIT   = 868;
+    localparam integer CLK_PERIOD_NS = 20;
+    localparam integer CLK_PER_BIT   = 434;
     localparam integer HALF_BIT      = CLK_PER_BIT / 2;
     localparam integer IMAGE_BYTES   = 784;
     localparam integer EXPECTED_DIGIT = 7;
