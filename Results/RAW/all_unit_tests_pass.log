@@ -1,0 +1,1193 @@
+================================================================================
+                    MNIST FPGA ACCELERATOR - UNIT TEST LOGS
+================================================================================
+
+--------------------------------------------------------------------------------
+1. MAC UNIT (tb_mac_unit.v)
+--------------------------------------------------------------------------------
+PASS: Test 1 - Pos * Pos
+PASS: Test 2 - Pos * Neg
+PASS: Test 3 - Neg * Pos
+PASS: Test 4 - Neg * Neg
+PASS: Test 5 - Extreme Boundaries
+PASS: Test 6 - Hold
+PASS: Test 7 - Clear Priority
+PASS: Test 8 - Reset Priority
+PASS: Test 9 - Multi-Cycle Accumulation
+PASS: Test 10 - Mixed-Sign Accumulation
+Testbench execution complete.
+$finish called at time : 246 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/new/tb_mac_unit.v" Line 193
+
+--------------------------------------------------------------------------------
+2. CONTROL FSM (tb_control_fsm.v)
+--------------------------------------------------------------------------------
+PASS: L1 MAC-enable = 25088
+PASS: L2 MAC-enable = 320
+PASS: Total MAC-enable = 25408
+PASS: mac_clear = 42
+PASS: hidden_we = 32
+PASS: l2_store = 10
+PASS: done asserted once
+
+=== PHASE 2: Spurious start while busy ===
+PASS: FSM ignored start while busy.
+
+=== PHASE 3: Mid-computation reset ===
+PASS: FSM aborted and all internal registers cleared.
+PASS: All control outputs cleared after reset.
+
+==============================================
+ALL CONTROL_FSM TESTS PASSED
+==============================================
+$finish called at time : 261240 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/new/tb_control_fsm.v" Line 306
+
+--------------------------------------------------------------------------------
+3. RELU (tb_relu.v)
+--------------------------------------------------------------------------------
+ReLU TESTBENCH STARTED
+ DATA_WIDTH = 8
+ Input range = -128 through 127
+========================================
+
+ReLU input cases checked: 256
+Errors: 0
+PASS: ALL ReLU TESTS PASSED
+========================================
+$finish called at time : 256 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_relu.v" Line 74
+
+--------------------------------------------------------------------------------
+4. ARGMAX (tb_argmax.v)
+--------------------------------------------------------------------------------
+ARGMAX TESTBENCH STARTED
+NUM_INPUTS=10, DATA_WIDTH=20
+==============================================
+PASS argmax case 1: index_out = 0
+PASS argmax case 2: index_out = 1
+PASS argmax case 3: index_out = 2
+PASS argmax case 4: index_out = 3
+PASS argmax case 5: index_out = 4
+PASS argmax case 6: index_out = 5
+PASS argmax case 7: index_out = 6
+PASS argmax case 8: index_out = 7
+PASS argmax case 9: index_out = 8
+PASS argmax case 10: index_out = 9
+PASS argmax case 11: index_out = 6
+PASS argmax case 12: index_out = 2
+PASS argmax case 13: index_out = 0
+PASS argmax case 14: index_out = 9
+PASS argmax case 15: index_out = 0
+
+ALL ARGMAX TESTS PASSED (15 cases)
+$finish called at time : 15 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_argmax.v" Line 108
+
+--------------------------------------------------------------------------------
+5. SEVEN SEGMENT DRIVER (tb_seven_seg_driver.v)
+--------------------------------------------------------------------------------
+SEVEN-SEGMENT DRIVER TESTBENCH
+ CLK_FREQ=1000 REFRESH_RATE=10 DIVISOR=100
+========================================
+PASS: refresh_counter reset to zero
+
+Checking seven-segment patterns for inputs 0-15...
+PASS: All decoder patterns and anode checks passed
+
+Checking refresh-counter increment and wrap-around...
+PASS: Counter increment and wrap-around verified
+PASS: Reset clears the counter during operation
+
+========================================
+Total errors: 0
+PASS: ALL SEVEN-SEGMENT TESTS PASSED
+========================================
+$finish called at time : 2046 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_seven_seg_driver.v" Line 164
+
+--------------------------------------------------------------------------------
+6. CYCLE COUNTER (tb_cycle_counter.v)
+--------------------------------------------------------------------------------
+CYCLE COUNTER TESTBENCH STARTED
+==============================================
+PASS cycle_counter case 1: cycle_count=0
+PASS cycle_counter case 2: cycle_count=0
+PASS cycle_counter case 3: cycle_count=1
+PASS cycle_counter case 4: cycle_count=2
+PASS cycle_counter case 5: cycle_count=3
+PASS cycle_counter case 6: cycle_count=4
+PASS cycle_counter case 7: cycle_count=5
+PASS cycle_counter case 8: cycle_count=5
+PASS cycle_counter case 9: cycle_count=5
+PASS cycle_counter case 9: cycle_count=5
+PASS cycle_counter case 9: cycle_count=5
+PASS cycle_counter case 10: cycle_count=0
+PASS cycle_counter case 11: cycle_count=1
+PASS cycle_counter case 12: cycle_count=0
+PASS cycle_counter case 13: cycle_count=0
+PASS cycle_counter case 14: cycle_count=0
+PASS cycle_counter case 15: cycle_count=1
+PASS cycle_counter case 16: cycle_count=1
+PASS cycle_counter case 17: cycle_count=1
+PASS cycle_counter case 17: cycle_count=1
+
+ALL CYCLE COUNTER TESTS PASSED (20 checks)
+$finish called at time : 216 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_cycle_counter.v" Line 160
+
+--------------------------------------------------------------------------------
+7. BIAS MEMORY (tb_bias_mem.v)
+--------------------------------------------------------------------------------
+BIAS MEMORY TESTBENCH STARTED
+Requires biases.mem with 42 signed 8-bit hex entries.
+==============================================
+PASS bias_mem address 0: data_out=0xf1 (-15)
+PASS bias_mem address 1: data_out=0x10 (16)
+PASS bias_mem address 2: data_out=0x12 (18)
+PASS bias_mem address 3: data_out=0x03 (3)
+PASS bias_mem address 4: data_out=0x12 (18)
+PASS bias_mem address 5: data_out=0x2d (45)
+PASS bias_mem address 6: data_out=0xfd (-3)
+PASS bias_mem address 7: data_out=0x0b (11)
+PASS bias_mem address 8: data_out=0x11 (17)
+PASS bias_mem address 9: data_out=0x06 (6)
+PASS bias_mem address 10: data_out=0x00 (0)
+PASS bias_mem address 11: data_out=0xf4 (-12)
+PASS bias_mem address 12: data_out=0x09 (9)
+PASS bias_mem address 13: data_out=0xff (-1)
+PASS bias_mem address 14: data_out=0x14 (20)
+PASS bias_mem address 15: data_out=0x28 (40)
+PASS bias_mem address 16: data_out=0xf9 (-7)
+PASS bias_mem address 17: data_out=0x0d (13)
+PASS bias_mem address 18: data_out=0x13 (19)
+PASS bias_mem address 19: data_out=0xf3 (-13)
+PASS bias_mem address 20: data_out=0x1f (31)
+PASS bias_mem address 21: data_out=0xfd (-3)
+PASS bias_mem address 22: data_out=0x13 (19)
+PASS bias_mem address 23: data_out=0x17 (23)
+PASS bias_mem address 24: data_out=0x20 (32)
+PASS bias_mem address 25: data_out=0xf0 (-16)
+PASS bias_mem address 26: data_out=0xf8 (-8)
+PASS bias_mem address 27: data_out=0x03 (3)
+PASS bias_mem address 28: data_out=0x07 (7)
+PASS bias_mem address 29: data_out=0xf6 (-10)
+PASS bias_mem address 30: data_out=0xe4 (-28)
+PASS bias_mem address 31: data_out=0x06 (6)
+PASS bias_mem address 32: data_out=0xf9 (-7)
+PASS bias_mem address 33: data_out=0x08 (8)
+PASS bias_mem address 34: data_out=0x0a (10)
+PASS bias_mem address 35: data_out=0xf6 (-10)
+PASS bias_mem address 36: data_out=0x03 (3)
+PASS bias_mem address 37: data_out=0x02 (2)
+PASS bias_mem address 38: data_out=0x08 (8)
+PASS bias_mem address 39: data_out=0x04 (4)
+PASS bias_mem address 40: data_out=0xf4 (-12)
+PASS bias_mem address 41: data_out=0xfd (-3)
+PASS bias_mem address 41: data_out=0xfd (-3)
+PASS bias_mem address 0: data_out=0xf1 (-15)
+PASS bias_mem address 17: data_out=0x0d (13)
+PASS bias_mem address 32: data_out=0xf9 (-7)
+
+ALL BIAS MEMORY TESTS PASSED (46 checks)
+$finish called at time : 466 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_bias_mem.v" Line 88
+
+--------------------------------------------------------------------------------
+8. HIDDEN MEMORY (tb_hidden_mem.v)
+--------------------------------------------------------------------------------
+HIDDEN MEMORY TESTBENCH STARTED
+Depth=32, signed data width=8 bits
+==============================================
+PASS hidden_mem address 0: data_out=0x0d (13)
+PASS hidden_mem address 1: data_out=0x32 (50)
+PASS hidden_mem address 2: data_out=0x57 (87)
+PASS hidden_mem address 3: data_out=0x7c (124)
+PASS hidden_mem address 4: data_out=0xa1 (-95)
+PASS hidden_mem address 5: data_out=0xc6 (-58)
+PASS hidden_mem address 6: data_out=0xeb (-21)
+PASS hidden_mem address 7: data_out=0x10 (16)
+PASS hidden_mem address 8: data_out=0x35 (53)
+PASS hidden_mem address 9: data_out=0x5a (90)
+PASS hidden_mem address 10: data_out=0x7f (127)
+PASS hidden_mem address 11: data_out=0xa4 (-92)
+PASS hidden_mem address 12: data_out=0xc9 (-55)
+PASS hidden_mem address 13: data_out=0xee (-18)
+PASS hidden_mem address 14: data_out=0x13 (19)
+PASS hidden_mem address 15: data_out=0x38 (56)
+PASS hidden_mem address 16: data_out=0x5d (93)
+PASS hidden_mem address 17: data_out=0x82 (-126)
+PASS hidden_mem address 18: data_out=0xa7 (-89)
+PASS hidden_mem address 19: data_out=0xcc (-52)
+PASS hidden_mem address 20: data_out=0xf1 (-15)
+PASS hidden_mem address 21: data_out=0x16 (22)
+PASS hidden_mem address 22: data_out=0x3b (59)
+PASS hidden_mem address 23: data_out=0x60 (96)
+PASS hidden_mem address 24: data_out=0x85 (-123)
+PASS hidden_mem address 25: data_out=0xaa (-86)
+PASS hidden_mem address 26: data_out=0xcf (-49)
+PASS hidden_mem address 27: data_out=0xf4 (-12)
+PASS hidden_mem address 28: data_out=0x19 (25)
+PASS hidden_mem address 29: data_out=0x3e (62)
+PASS hidden_mem address 30: data_out=0x63 (99)
+PASS hidden_mem address 31: data_out=0x88 (-120)
+PASS hidden_mem: write enable low preserves stored value.
+PASS hidden_mem address 5: data_out=0xc6 (-58)
+PASS hidden_mem address 31: data_out=0x80 (-128)
+
+ALL HIDDEN MEMORY TESTS PASSED (35 checks)
+
+--------------------------------------------------------------------------------
+9. IMAGE MEMORY (tb_image_mem.v)
+--------------------------------------------------------------------------------
+IMAGE MEMORY TESTBENCH STARTED
+Depth=784, signed data width=8 bits
+Note: image_mem RTL calls $readmemh("image_0.mem", mem).
+Keep image_0.mem available in the simulator working directory.
+This test overwrites all 784 entries with a deterministic pattern.
+==============================================
+PASS image_mem address 0: data_out=0x0d (13)
+PASS image_mem address 1: data_out=0x32 (50)
+PASS image_mem address 2: data_out=0x57 (87)
+PASS image_mem address 3: data_out=0x7c (124)
+PASS image_mem address 4: data_out=0xa1 (-95)
+PASS image_mem address 5: data_out=0xc6 (-58)
+PASS image_mem address 6: data_out=0xeb (-21)
+PASS image_mem address 7: data_out=0x10 (16)
+PASS image_mem address 8: data_out=0x35 (53)
+PASS image_mem address 9: data_out=0x5a (90)
+PASS image_mem address 10: data_out=0x7f (127)
+PASS image_mem address 11: data_out=0xa4 (-92)
+PASS image_mem address 12: data_out=0xc9 (-55)
+PASS image_mem address 13: data_out=0xee (-18)
+PASS image_mem address 14: data_out=0x13 (19)
+PASS image_mem address 15: data_out=0x38 (56)
+PASS image_mem address 16: data_out=0x5d (93)
+PASS image_mem address 17: data_out=0x82 (-126)
+PASS image_mem address 18: data_out=0xa7 (-89)
+PASS image_mem address 19: data_out=0xcc (-52)
+PASS image_mem address 20: data_out=0xf1 (-15)
+PASS image_mem address 21: data_out=0x16 (22)
+PASS image_mem address 22: data_out=0x3b (59)
+PASS image_mem address 23: data_out=0x60 (96)
+PASS image_mem address 24: data_out=0x85 (-123)
+PASS image_mem address 25: data_out=0xaa (-86)
+PASS image_mem address 26: data_out=0xcf (-49)
+PASS image_mem address 27: data_out=0xf4 (-12)
+PASS image_mem address 28: data_out=0x19 (25)
+PASS image_mem address 29: data_out=0x3e (62)
+PASS image_mem address 30: data_out=0x63 (99)
+PASS image_mem address 31: data_out=0x88 (-120)
+PASS image_mem address 32: data_out=0xad (-83)
+PASS image_mem address 33: data_out=0xd2 (-46)
+PASS image_mem address 34: data_out=0xf7 (-9)
+PASS image_mem address 35: data_out=0x1c (28)
+PASS image_mem address 36: data_out=0x41 (65)
+PASS image_mem address 37: data_out=0x66 (102)
+PASS image_mem address 38: data_out=0x8b (-117)
+PASS image_mem address 39: data_out=0xb0 (-80)
+PASS image_mem address 40: data_out=0xd5 (-43)
+PASS image_mem address 41: data_out=0xfa (-6)
+PASS image_mem address 42: data_out=0x1f (31)
+PASS image_mem address 43: data_out=0x44 (68)
+PASS image_mem address 44: data_out=0x69 (105)
+PASS image_mem address 45: data_out=0x8e (-114)
+PASS image_mem address 46: data_out=0xb3 (-77)
+PASS image_mem address 47: data_out=0xd8 (-40)
+PASS image_mem address 48: data_out=0xfd (-3)
+PASS image_mem address 49: data_out=0x22 (34)
+PASS image_mem address 50: data_out=0x47 (71)
+PASS image_mem address 51: data_out=0x6c (108)
+PASS image_mem address 52: data_out=0x91 (-111)
+PASS image_mem address 53: data_out=0xb6 (-74)
+PASS image_mem address 54: data_out=0xdb (-37)
+PASS image_mem address 55: data_out=0x00 (0)
+PASS image_mem address 56: data_out=0x25 (37)
+PASS image_mem address 57: data_out=0x4a (74)
+PASS image_mem address 58: data_out=0x6f (111)
+PASS image_mem address 59: data_out=0x94 (-108)
+PASS image_mem address 60: data_out=0xb9 (-71)
+PASS image_mem address 61: data_out=0xde (-34)
+PASS image_mem address 62: data_out=0x03 (3)
+PASS image_mem address 63: data_out=0x28 (40)
+PASS image_mem address 64: data_out=0x4d (77)
+PASS image_mem address 65: data_out=0x72 (114)
+PASS image_mem address 66: data_out=0x97 (-105)
+PASS image_mem address 67: data_out=0xbc (-68)
+PASS image_mem address 68: data_out=0xe1 (-31)
+PASS image_mem address 69: data_out=0x06 (6)
+PASS image_mem address 70: data_out=0x2b (43)
+PASS image_mem address 71: data_out=0x50 (80)
+PASS image_mem address 72: data_out=0x75 (117)
+PASS image_mem address 73: data_out=0x9a (-102)
+PASS image_mem address 74: data_out=0xbf (-65)
+PASS image_mem address 75: data_out=0xe4 (-28)
+PASS image_mem address 76: data_out=0x09 (9)
+PASS image_mem address 77: data_out=0x2e (46)
+PASS image_mem address 78: data_out=0x53 (83)
+PASS image_mem address 79: data_out=0x78 (120)
+PASS image_mem address 80: data_out=0x9d (-99)
+PASS image_mem address 81: data_out=0xc2 (-62)
+PASS image_mem address 82: data_out=0xe7 (-25)
+PASS image_mem address 83: data_out=0x0c (12)
+PASS image_mem address 84: data_out=0x31 (49)
+PASS image_mem address 85: data_out=0x56 (86)
+PASS image_mem address 86: data_out=0x7b (123)
+PASS image_mem address 87: data_out=0xa0 (-96)
+PASS image_mem address 88: data_out=0xc5 (-59)
+PASS image_mem address 89: data_out=0xea (-22)
+PASS image_mem address 90: data_out=0x0f (15)
+PASS image_mem address 91: data_out=0x34 (52)
+PASS image_mem address 92: data_out=0x59 (89)
+PASS image_mem address 93: data_out=0x7e (126)
+PASS image_mem address 94: data_out=0xa3 (-93)
+PASS image_mem address 95: data_out=0xc8 (-56)
+PASS image_mem address 96: data_out=0xed (-19)
+PASS image_mem address 97: data_out=0x12 (18)
+PASS image_mem address 98: data_out=0x37 (55)
+PASS image_mem address 99: data_out=0x5c (92)
+PASS image_mem address 100: data_out=0x81 (-127)
+PASS image_mem address 101: data_out=0xa6 (-90)
+PASS image_mem address 102: data_out=0xcb (-53)
+PASS image_mem address 103: data_out=0xf0 (-16)
+PASS image_mem address 104: data_out=0x15 (21)
+PASS image_mem address 105: data_out=0x3a (58)
+PASS image_mem address 106: data_out=0x5f (95)
+PASS image_mem address 107: data_out=0x84 (-124)
+PASS image_mem address 108: data_out=0xa9 (-87)
+PASS image_mem address 109: data_out=0xce (-50)
+PASS image_mem address 110: data_out=0xf3 (-13)
+PASS image_mem address 111: data_out=0x18 (24)
+PASS image_mem address 112: data_out=0x3d (61)
+PASS image_mem address 113: data_out=0x62 (98)
+PASS image_mem address 114: data_out=0x87 (-121)
+PASS image_mem address 115: data_out=0xac (-84)
+PASS image_mem address 116: data_out=0xd1 (-47)
+PASS image_mem address 117: data_out=0xf6 (-10)
+PASS image_mem address 118: data_out=0x1b (27)
+PASS image_mem address 119: data_out=0x40 (64)
+PASS image_mem address 120: data_out=0x65 (101)
+PASS image_mem address 121: data_out=0x8a (-118)
+PASS image_mem address 122: data_out=0xaf (-81)
+PASS image_mem address 123: data_out=0xd4 (-44)
+PASS image_mem address 124: data_out=0xf9 (-7)
+PASS image_mem address 125: data_out=0x1e (30)
+PASS image_mem address 126: data_out=0x43 (67)
+PASS image_mem address 127: data_out=0x68 (104)
+PASS image_mem address 128: data_out=0x8d (-115)
+PASS image_mem address 129: data_out=0xb2 (-78)
+PASS image_mem address 130: data_out=0xd7 (-41)
+PASS image_mem address 131: data_out=0xfc (-4)
+PASS image_mem address 132: data_out=0x21 (33)
+PASS image_mem address 133: data_out=0x46 (70)
+PASS image_mem address 134: data_out=0x6b (107)
+PASS image_mem address 135: data_out=0x90 (-112)
+PASS image_mem address 136: data_out=0xb5 (-75)
+PASS image_mem address 137: data_out=0xda (-38)
+PASS image_mem address 138: data_out=0xff (-1)
+PASS image_mem address 139: data_out=0x24 (36)
+PASS image_mem address 140: data_out=0x49 (73)
+PASS image_mem address 141: data_out=0x6e (110)
+PASS image_mem address 142: data_out=0x93 (-109)
+PASS image_mem address 143: data_out=0xb8 (-72)
+PASS image_mem address 144: data_out=0xdd (-35)
+PASS image_mem address 145: data_out=0x02 (2)
+PASS image_mem address 146: data_out=0x27 (39)
+PASS image_mem address 147: data_out=0x4c (76)
+PASS image_mem address 148: data_out=0x71 (113)
+PASS image_mem address 149: data_out=0x96 (-106)
+PASS image_mem address 150: data_out=0xbb (-69)
+PASS image_mem address 151: data_out=0xe0 (-32)
+PASS image_mem address 152: data_out=0x05 (5)
+PASS image_mem address 153: data_out=0x2a (42)
+PASS image_mem address 154: data_out=0x4f (79)
+PASS image_mem address 155: data_out=0x74 (116)
+PASS image_mem address 156: data_out=0x99 (-103)
+PASS image_mem address 157: data_out=0xbe (-66)
+PASS image_mem address 158: data_out=0xe3 (-29)
+PASS image_mem address 159: data_out=0x08 (8)
+PASS image_mem address 160: data_out=0x2d (45)
+PASS image_mem address 161: data_out=0x52 (82)
+PASS image_mem address 162: data_out=0x77 (119)
+PASS image_mem address 163: data_out=0x9c (-100)
+PASS image_mem address 164: data_out=0xc1 (-63)
+PASS image_mem address 165: data_out=0xe6 (-26)
+PASS image_mem address 166: data_out=0x0b (11)
+PASS image_mem address 167: data_out=0x30 (48)
+PASS image_mem address 168: data_out=0x55 (85)
+PASS image_mem address 169: data_out=0x7a (122)
+PASS image_mem address 170: data_out=0x9f (-97)
+PASS image_mem address 171: data_out=0xc4 (-60)
+PASS image_mem address 172: data_out=0xe9 (-23)
+PASS image_mem address 173: data_out=0x0e (14)
+PASS image_mem address 174: data_out=0x33 (51)
+PASS image_mem address 175: data_out=0x58 (88)
+PASS image_mem address 176: data_out=0x7d (125)
+PASS image_mem address 177: data_out=0xa2 (-94)
+PASS image_mem address 178: data_out=0xc7 (-57)
+PASS image_mem address 179: data_out=0xec (-20)
+PASS image_mem address 180: data_out=0x11 (17)
+PASS image_mem address 181: data_out=0x36 (54)
+PASS image_mem address 182: data_out=0x5b (91)
+PASS image_mem address 183: data_out=0x80 (-128)
+PASS image_mem address 184: data_out=0xa5 (-91)
+PASS image_mem address 185: data_out=0xca (-54)
+PASS image_mem address 186: data_out=0xef (-17)
+PASS image_mem address 187: data_out=0x14 (20)
+PASS image_mem address 188: data_out=0x39 (57)
+PASS image_mem address 189: data_out=0x5e (94)
+PASS image_mem address 190: data_out=0x83 (-125)
+PASS image_mem address 191: data_out=0xa8 (-88)
+PASS image_mem address 192: data_out=0xcd (-51)
+PASS image_mem address 193: data_out=0xf2 (-14)
+PASS image_mem address 194: data_out=0x17 (23)
+PASS image_mem address 195: data_out=0x3c (60)
+PASS image_mem address 196: data_out=0x61 (97)
+PASS image_mem address 197: data_out=0x86 (-122)
+PASS image_mem address 198: data_out=0xab (-85)
+PASS image_mem address 199: data_out=0xd0 (-48)
+PASS image_mem address 200: data_out=0xf5 (-11)
+PASS image_mem address 201: data_out=0x1a (26)
+PASS image_mem address 202: data_out=0x3f (63)
+PASS image_mem address 203: data_out=0x64 (100)
+PASS image_mem address 204: data_out=0x89 (-119)
+PASS image_mem address 205: data_out=0xae (-82)
+PASS image_mem address 206: data_out=0xd3 (-45)
+PASS image_mem address 207: data_out=0xf8 (-8)
+PASS image_mem address 208: data_out=0x1d (29)
+PASS image_mem address 209: data_out=0x42 (66)
+PASS image_mem address 210: data_out=0x67 (103)
+PASS image_mem address 211: data_out=0x8c (-116)
+PASS image_mem address 212: data_out=0xb1 (-79)
+PASS image_mem address 213: data_out=0xd6 (-42)
+PASS image_mem address 214: data_out=0xfb (-5)
+PASS image_mem address 215: data_out=0x20 (32)
+PASS image_mem address 216: data_out=0x45 (69)
+PASS image_mem address 217: data_out=0x6a (106)
+PASS image_mem address 218: data_out=0x8f (-113)
+PASS image_mem address 219: data_out=0xb4 (-76)
+PASS image_mem address 220: data_out=0xd9 (-39)
+PASS image_mem address 221: data_out=0xfe (-2)
+PASS image_mem address 222: data_out=0x23 (35)
+PASS image_mem address 223: data_out=0x48 (72)
+PASS image_mem address 224: data_out=0x6d (109)
+PASS image_mem address 225: data_out=0x92 (-110)
+PASS image_mem address 226: data_out=0xb7 (-73)
+PASS image_mem address 227: data_out=0xdc (-36)
+PASS image_mem address 228: data_out=0x01 (1)
+PASS image_mem address 229: data_out=0x26 (38)
+PASS image_mem address 230: data_out=0x4b (75)
+PASS image_mem address 231: data_out=0x70 (112)
+PASS image_mem address 232: data_out=0x95 (-107)
+PASS image_mem address 233: data_out=0xba (-70)
+PASS image_mem address 234: data_out=0xdf (-33)
+PASS image_mem address 235: data_out=0x04 (4)
+PASS image_mem address 236: data_out=0x29 (41)
+PASS image_mem address 237: data_out=0x4e (78)
+PASS image_mem address 238: data_out=0x73 (115)
+PASS image_mem address 239: data_out=0x98 (-104)
+PASS image_mem address 240: data_out=0xbd (-67)
+PASS image_mem address 241: data_out=0xe2 (-30)
+PASS image_mem address 242: data_out=0x07 (7)
+PASS image_mem address 243: data_out=0x2c (44)
+PASS image_mem address 244: data_out=0x51 (81)
+PASS image_mem address 245: data_out=0x76 (118)
+PASS image_mem address 246: data_out=0x9b (-101)
+PASS image_mem address 247: data_out=0xc0 (-64)
+PASS image_mem address 248: data_out=0xe5 (-27)
+PASS image_mem address 249: data_out=0x0a (10)
+PASS image_mem address 250: data_out=0x2f (47)
+PASS image_mem address 251: data_out=0x54 (84)
+PASS image_mem address 252: data_out=0x79 (121)
+PASS image_mem address 253: data_out=0x9e (-98)
+PASS image_mem address 254: data_out=0xc3 (-61)
+PASS image_mem address 255: data_out=0xe8 (-24)
+PASS image_mem address 256: data_out=0x0d (13)
+PASS image_mem address 257: data_out=0x32 (50)
+PASS image_mem address 258: data_out=0x57 (87)
+PASS image_mem address 259: data_out=0x7c (124)
+PASS image_mem address 260: data_out=0xa1 (-95)
+PASS image_mem address 261: data_out=0xc6 (-58)
+PASS image_mem address 262: data_out=0xeb (-21)
+PASS image_mem address 263: data_out=0x10 (16)
+PASS image_mem address 264: data_out=0x35 (53)
+PASS image_mem address 265: data_out=0x5a (90)
+PASS image_mem address 266: data_out=0x7f (127)
+PASS image_mem address 267: data_out=0xa4 (-92)
+PASS image_mem address 268: data_out=0xc9 (-55)
+PASS image_mem address 269: data_out=0xee (-18)
+PASS image_mem address 270: data_out=0x13 (19)
+PASS image_mem address 271: data_out=0x38 (56)
+PASS image_mem address 272: data_out=0x5d (93)
+PASS image_mem address 273: data_out=0x82 (-126)
+PASS image_mem address 274: data_out=0xa7 (-89)
+PASS image_mem address 275: data_out=0xcc (-52)
+PASS image_mem address 276: data_out=0xf1 (-15)
+PASS image_mem address 277: data_out=0x16 (22)
+PASS image_mem address 278: data_out=0x3b (59)
+PASS image_mem address 279: data_out=0x60 (96)
+PASS image_mem address 280: data_out=0x85 (-123)
+PASS image_mem address 281: data_out=0xaa (-86)
+PASS image_mem address 282: data_out=0xcf (-49)
+PASS image_mem address 283: data_out=0xf4 (-12)
+PASS image_mem address 284: data_out=0x19 (25)
+PASS image_mem address 285: data_out=0x3e (62)
+PASS image_mem address 286: data_out=0x63 (99)
+PASS image_mem address 287: data_out=0x88 (-120)
+PASS image_mem address 288: data_out=0xad (-83)
+PASS image_mem address 289: data_out=0xd2 (-46)
+PASS image_mem address 290: data_out=0xf7 (-9)
+PASS image_mem address 291: data_out=0x1c (28)
+PASS image_mem address 292: data_out=0x41 (65)
+PASS image_mem address 293: data_out=0x66 (102)
+PASS image_mem address 294: data_out=0x8b (-117)
+PASS image_mem address 295: data_out=0xb0 (-80)
+PASS image_mem address 296: data_out=0xd5 (-43)
+PASS image_mem address 297: data_out=0xfa (-6)
+PASS image_mem address 298: data_out=0x1f (31)
+PASS image_mem address 299: data_out=0x44 (68)
+PASS image_mem address 300: data_out=0x69 (105)
+PASS image_mem address 301: data_out=0x8e (-114)
+PASS image_mem address 302: data_out=0xb3 (-77)
+PASS image_mem address 303: data_out=0xd8 (-40)
+PASS image_mem address 304: data_out=0xfd (-3)
+PASS image_mem address 305: data_out=0x22 (34)
+PASS image_mem address 306: data_out=0x47 (71)
+PASS image_mem address 307: data_out=0x6c (108)
+PASS image_mem address 308: data_out=0x91 (-111)
+PASS image_mem address 309: data_out=0xb6 (-74)
+PASS image_mem address 310: data_out=0xdb (-37)
+PASS image_mem address 311: data_out=0x00 (0)
+PASS image_mem address 312: data_out=0x25 (37)
+PASS image_mem address 313: data_out=0x4a (74)
+PASS image_mem address 314: data_out=0x6f (111)
+PASS image_mem address 315: data_out=0x94 (-108)
+PASS image_mem address 316: data_out=0xb9 (-71)
+PASS image_mem address 317: data_out=0xde (-34)
+PASS image_mem address 318: data_out=0x03 (3)
+PASS image_mem address 319: data_out=0x28 (40)
+PASS image_mem address 320: data_out=0x4d (77)
+PASS image_mem address 321: data_out=0x72 (114)
+PASS image_mem address 322: data_out=0x97 (-105)
+PASS image_mem address 323: data_out=0xbc (-68)
+PASS image_mem address 324: data_out=0xe1 (-31)
+PASS image_mem address 325: data_out=0x06 (6)
+PASS image_mem address 326: data_out=0x2b (43)
+PASS image_mem address 327: data_out=0x50 (80)
+PASS image_mem address 328: data_out=0x75 (117)
+PASS image_mem address 329: data_out=0x9a (-102)
+PASS image_mem address 330: data_out=0xbf (-65)
+PASS image_mem address 331: data_out=0xe4 (-28)
+PASS image_mem address 332: data_out=0x09 (9)
+PASS image_mem address 333: data_out=0x2e (46)
+PASS image_mem address 334: data_out=0x53 (83)
+PASS image_mem address 335: data_out=0x78 (120)
+PASS image_mem address 336: data_out=0x9d (-99)
+PASS image_mem address 337: data_out=0xc2 (-62)
+PASS image_mem address 338: data_out=0xe7 (-25)
+PASS image_mem address 339: data_out=0x0c (12)
+PASS image_mem address 340: data_out=0x31 (49)
+PASS image_mem address 341: data_out=0x56 (86)
+PASS image_mem address 342: data_out=0x7b (123)
+PASS image_mem address 343: data_out=0xa0 (-96)
+PASS image_mem address 344: data_out=0xc5 (-59)
+PASS image_mem address 345: data_out=0xea (-22)
+PASS image_mem address 346: data_out=0x0f (15)
+PASS image_mem address 347: data_out=0x34 (52)
+PASS image_mem address 348: data_out=0x59 (89)
+PASS image_mem address 349: data_out=0x7e (126)
+PASS image_mem address 350: data_out=0xa3 (-93)
+PASS image_mem address 351: data_out=0xc8 (-56)
+PASS image_mem address 352: data_out=0xed (-19)
+PASS image_mem address 353: data_out=0x12 (18)
+PASS image_mem address 354: data_out=0x37 (55)
+PASS image_mem address 355: data_out=0x5c (92)
+PASS image_mem address 356: data_out=0x81 (-127)
+PASS image_mem address 357: data_out=0xa6 (-90)
+PASS image_mem address 358: data_out=0xcb (-53)
+PASS image_mem address 359: data_out=0xf0 (-16)
+PASS image_mem address 360: data_out=0x15 (21)
+PASS image_mem address 361: data_out=0x3a (58)
+PASS image_mem address 362: data_out=0x5f (95)
+PASS image_mem address 363: data_out=0x84 (-124)
+PASS image_mem address 364: data_out=0xa9 (-87)
+PASS image_mem address 365: data_out=0xce (-50)
+PASS image_mem address 366: data_out=0xf3 (-13)
+PASS image_mem address 367: data_out=0x18 (24)
+PASS image_mem address 368: data_out=0x3d (61)
+PASS image_mem address 369: data_out=0x62 (98)
+PASS image_mem address 370: data_out=0x87 (-121)
+PASS image_mem address 371: data_out=0xac (-84)
+PASS image_mem address 372: data_out=0xd1 (-47)
+PASS image_mem address 373: data_out=0xf6 (-10)
+PASS image_mem address 374: data_out=0x1b (27)
+PASS image_mem address 375: data_out=0x40 (64)
+PASS image_mem address 376: data_out=0x65 (101)
+PASS image_mem address 377: data_out=0x8a (-118)
+PASS image_mem address 378: data_out=0xaf (-81)
+PASS image_mem address 379: data_out=0xd4 (-44)
+PASS image_mem address 380: data_out=0xf9 (-7)
+PASS image_mem address 381: data_out=0x1e (30)
+PASS image_mem address 382: data_out=0x43 (67)
+PASS image_mem address 383: data_out=0x68 (104)
+PASS image_mem address 384: data_out=0x8d (-115)
+PASS image_mem address 385: data_out=0xb2 (-78)
+PASS image_mem address 386: data_out=0xd7 (-41)
+PASS image_mem address 387: data_out=0xfc (-4)
+PASS image_mem address 388: data_out=0x21 (33)
+PASS image_mem address 389: data_out=0x46 (70)
+PASS image_mem address 390: data_out=0x6b (107)
+PASS image_mem address 391: data_out=0x90 (-112)
+PASS image_mem address 392: data_out=0xb5 (-75)
+PASS image_mem address 393: data_out=0xda (-38)
+PASS image_mem address 394: data_out=0xff (-1)
+PASS image_mem address 395: data_out=0x24 (36)
+PASS image_mem address 396: data_out=0x49 (73)
+PASS image_mem address 397: data_out=0x6e (110)
+PASS image_mem address 398: data_out=0x93 (-109)
+PASS image_mem address 399: data_out=0xb8 (-72)
+PASS image_mem address 400: data_out=0xdd (-35)
+PASS image_mem address 401: data_out=0x02 (2)
+PASS image_mem address 402: data_out=0x27 (39)
+PASS image_mem address 403: data_out=0x4c (76)
+PASS image_mem address 404: data_out=0x71 (113)
+PASS image_mem address 405: data_out=0x96 (-106)
+PASS image_mem address 406: data_out=0xbb (-69)
+PASS image_mem address 407: data_out=0xe0 (-32)
+PASS image_mem address 408: data_out=0x05 (5)
+PASS image_mem address 409: data_out=0x2a (42)
+PASS image_mem address 410: data_out=0x4f (79)
+PASS image_mem address 411: data_out=0x74 (116)
+PASS image_mem address 412: data_out=0x99 (-103)
+PASS image_mem address 413: data_out=0xbe (-66)
+PASS image_mem address 414: data_out=0xe3 (-29)
+PASS image_mem address 415: data_out=0x08 (8)
+PASS image_mem address 416: data_out=0x2d (45)
+PASS image_mem address 417: data_out=0x52 (82)
+PASS image_mem address 418: data_out=0x77 (119)
+PASS image_mem address 419: data_out=0x9c (-100)
+PASS image_mem address 420: data_out=0xc1 (-63)
+PASS image_mem address 421: data_out=0xe6 (-26)
+PASS image_mem address 422: data_out=0x0b (11)
+PASS image_mem address 423: data_out=0x30 (48)
+PASS image_mem address 424: data_out=0x55 (85)
+PASS image_mem address 425: data_out=0x7a (122)
+PASS image_mem address 426: data_out=0x9f (-97)
+PASS image_mem address 427: data_out=0xc4 (-60)
+PASS image_mem address 428: data_out=0xe9 (-23)
+PASS image_mem address 429: data_out=0x0e (14)
+PASS image_mem address 430: data_out=0x33 (51)
+PASS image_mem address 431: data_out=0x58 (88)
+PASS image_mem address 432: data_out=0x7d (125)
+PASS image_mem address 433: data_out=0xa2 (-94)
+PASS image_mem address 434: data_out=0xc7 (-57)
+PASS image_mem address 435: data_out=0xec (-20)
+PASS image_mem address 436: data_out=0x11 (17)
+PASS image_mem address 437: data_out=0x36 (54)
+PASS image_mem address 438: data_out=0x5b (91)
+PASS image_mem address 439: data_out=0x80 (-128)
+PASS image_mem address 440: data_out=0xa5 (-91)
+PASS image_mem address 441: data_out=0xca (-54)
+PASS image_mem address 442: data_out=0xef (-17)
+PASS image_mem address 443: data_out=0x14 (20)
+PASS image_mem address 444: data_out=0x39 (57)
+PASS image_mem address 445: data_out=0x5e (94)
+PASS image_mem address 446: data_out=0x83 (-125)
+PASS image_mem address 447: data_out=0xa8 (-88)
+PASS image_mem address 448: data_out=0xcd (-51)
+PASS image_mem address 449: data_out=0xf2 (-14)
+PASS image_mem address 450: data_out=0x17 (23)
+PASS image_mem address 451: data_out=0x3c (60)
+PASS image_mem address 452: data_out=0x61 (97)
+PASS image_mem address 453: data_out=0x86 (-122)
+PASS image_mem address 454: data_out=0xab (-85)
+PASS image_mem address 455: data_out=0xd0 (-48)
+PASS image_mem address 456: data_out=0xf5 (-11)
+PASS image_mem address 457: data_out=0x1a (26)
+PASS image_mem address 458: data_out=0x3f (63)
+PASS image_mem address 459: data_out=0x64 (100)
+PASS image_mem address 460: data_out=0x89 (-119)
+PASS image_mem address 461: data_out=0xae (-82)
+PASS image_mem address 462: data_out=0xd3 (-45)
+PASS image_mem address 463: data_out=0xf8 (-8)
+PASS image_mem address 464: data_out=0x1d (29)
+PASS image_mem address 465: data_out=0x42 (66)
+PASS image_mem address 466: data_out=0x67 (103)
+PASS image_mem address 467: data_out=0x8c (-116)
+PASS image_mem address 468: data_out=0xb1 (-79)
+PASS image_mem address 469: data_out=0xd6 (-42)
+PASS image_mem address 470: data_out=0xfb (-5)
+PASS image_mem address 471: data_out=0x20 (32)
+PASS image_mem address 472: data_out=0x45 (69)
+PASS image_mem address 473: data_out=0x6a (106)
+PASS image_mem address 474: data_out=0x8f (-113)
+PASS image_mem address 475: data_out=0xb4 (-76)
+PASS image_mem address 476: data_out=0xd9 (-39)
+PASS image_mem address 477: data_out=0xfe (-2)
+PASS image_mem address 478: data_out=0x23 (35)
+PASS image_mem address 479: data_out=0x48 (72)
+PASS image_mem address 480: data_out=0x6d (109)
+PASS image_mem address 481: data_out=0x92 (-110)
+PASS image_mem address 482: data_out=0xb7 (-73)
+PASS image_mem address 483: data_out=0xdc (-36)
+PASS image_mem address 484: data_out=0x01 (1)
+PASS image_mem address 485: data_out=0x26 (38)
+PASS image_mem address 486: data_out=0x4b (75)
+PASS image_mem address 487: data_out=0x70 (112)
+PASS image_mem address 488: data_out=0x95 (-107)
+PASS image_mem address 489: data_out=0xba (-70)
+PASS image_mem address 490: data_out=0xdf (-33)
+PASS image_mem address 491: data_out=0x04 (4)
+PASS image_mem address 492: data_out=0x29 (41)
+PASS image_mem address 493: data_out=0x4e (78)
+PASS image_mem address 494: data_out=0x73 (115)
+PASS image_mem address 495: data_out=0x98 (-104)
+PASS image_mem address 496: data_out=0xbd (-67)
+PASS image_mem address 497: data_out=0xe2 (-30)
+PASS image_mem address 498: data_out=0x07 (7)
+PASS image_mem address 499: data_out=0x2c (44)
+PASS image_mem address 500: data_out=0x51 (81)
+PASS image_mem address 501: data_out=0x76 (118)
+PASS image_mem address 502: data_out=0x9b (-101)
+PASS image_mem address 503: data_out=0xc0 (-64)
+PASS image_mem address 504: data_out=0xe5 (-27)
+PASS image_mem address 505: data_out=0x0a (10)
+PASS image_mem address 506: data_out=0x2f (47)
+PASS image_mem address 507: data_out=0x54 (84)
+PASS image_mem address 508: data_out=0x79 (121)
+PASS image_mem address 509: data_out=0x9e (-98)
+PASS image_mem address 510: data_out=0xc3 (-61)
+PASS image_mem address 511: data_out=0xe8 (-24)
+PASS image_mem address 512: data_out=0x0d (13)
+PASS image_mem address 513: data_out=0x32 (50)
+PASS image_mem address 514: data_out=0x57 (87)
+PASS image_mem address 515: data_out=0x7c (124)
+PASS image_mem address 516: data_out=0xa1 (-95)
+PASS image_mem address 517: data_out=0xc6 (-58)
+PASS image_mem address 518: data_out=0xeb (-21)
+PASS image_mem address 519: data_out=0x10 (16)
+PASS image_mem address 520: data_out=0x35 (53)
+PASS image_mem address 521: data_out=0x5a (90)
+PASS image_mem address 522: data_out=0x7f (127)
+PASS image_mem address 523: data_out=0xa4 (-92)
+PASS image_mem address 524: data_out=0xc9 (-55)
+PASS image_mem address 525: data_out=0xee (-18)
+PASS image_mem address 526: data_out=0x13 (19)
+PASS image_mem address 527: data_out=0x38 (56)
+PASS image_mem address 528: data_out=0x5d (93)
+PASS image_mem address 529: data_out=0x82 (-126)
+PASS image_mem address 530: data_out=0xa7 (-89)
+PASS image_mem address 531: data_out=0xcc (-52)
+PASS image_mem address 532: data_out=0xf1 (-15)
+PASS image_mem address 533: data_out=0x16 (22)
+PASS image_mem address 534: data_out=0x3b (59)
+PASS image_mem address 535: data_out=0x60 (96)
+PASS image_mem address 536: data_out=0x85 (-123)
+PASS image_mem address 537: data_out=0xaa (-86)
+PASS image_mem address 538: data_out=0xcf (-49)
+PASS image_mem address 539: data_out=0xf4 (-12)
+PASS image_mem address 540: data_out=0x19 (25)
+PASS image_mem address 541: data_out=0x3e (62)
+PASS image_mem address 542: data_out=0x63 (99)
+PASS image_mem address 543: data_out=0x88 (-120)
+PASS image_mem address 544: data_out=0xad (-83)
+PASS image_mem address 545: data_out=0xd2 (-46)
+PASS image_mem address 546: data_out=0xf7 (-9)
+PASS image_mem address 547: data_out=0x1c (28)
+PASS image_mem address 548: data_out=0x41 (65)
+PASS image_mem address 549: data_out=0x66 (102)
+PASS image_mem address 550: data_out=0x8b (-117)
+PASS image_mem address 551: data_out=0xb0 (-80)
+PASS image_mem address 552: data_out=0xd5 (-43)
+PASS image_mem address 553: data_out=0xfa (-6)
+PASS image_mem address 554: data_out=0x1f (31)
+PASS image_mem address 555: data_out=0x44 (68)
+PASS image_mem address 556: data_out=0x69 (105)
+PASS image_mem address 557: data_out=0x8e (-114)
+PASS image_mem address 558: data_out=0xb3 (-77)
+PASS image_mem address 559: data_out=0xd8 (-40)
+PASS image_mem address 560: data_out=0xfd (-3)
+PASS image_mem address 561: data_out=0x22 (34)
+PASS image_mem address 562: data_out=0x47 (71)
+PASS image_mem address 563: data_out=0x6c (108)
+PASS image_mem address 564: data_out=0x91 (-111)
+PASS image_mem address 565: data_out=0xb6 (-74)
+PASS image_mem address 566: data_out=0xdb (-37)
+PASS image_mem address 567: data_out=0x00 (0)
+PASS image_mem address 568: data_out=0x25 (37)
+PASS image_mem address 569: data_out=0x4a (74)
+PASS image_mem address 570: data_out=0x6f (111)
+PASS image_mem address 571: data_out=0x94 (-108)
+PASS image_mem address 572: data_out=0xb9 (-71)
+PASS image_mem address 573: data_out=0xde (-34)
+PASS image_mem address 574: data_out=0x03 (3)
+PASS image_mem address 575: data_out=0x28 (40)
+PASS image_mem address 576: data_out=0x4d (77)
+PASS image_mem address 577: data_out=0x72 (114)
+PASS image_mem address 578: data_out=0x97 (-105)
+PASS image_mem address 579: data_out=0xbc (-68)
+PASS image_mem address 580: data_out=0xe1 (-31)
+PASS image_mem address 581: data_out=0x06 (6)
+PASS image_mem address 582: data_out=0x2b (43)
+PASS image_mem address 583: data_out=0x50 (80)
+PASS image_mem address 584: data_out=0x75 (117)
+PASS image_mem address 585: data_out=0x9a (-102)
+PASS image_mem address 586: data_out=0xbf (-65)
+PASS image_mem address 587: data_out=0xe4 (-28)
+PASS image_mem address 588: data_out=0x09 (9)
+PASS image_mem address 589: data_out=0x2e (46)
+PASS image_mem address 590: data_out=0x53 (83)
+PASS image_mem address 591: data_out=0x78 (120)
+PASS image_mem address 592: data_out=0x9d (-99)
+PASS image_mem address 593: data_out=0xc2 (-62)
+PASS image_mem address 594: data_out=0xe7 (-25)
+PASS image_mem address 595: data_out=0x0c (12)
+PASS image_mem address 596: data_out=0x31 (49)
+PASS image_mem address 597: data_out=0x56 (86)
+PASS image_mem address 598: data_out=0x7b (123)
+PASS image_mem address 599: data_out=0xa0 (-96)
+PASS image_mem address 600: data_out=0xc5 (-59)
+PASS image_mem address 601: data_out=0xea (-22)
+PASS image_mem address 602: data_out=0x0f (15)
+PASS image_mem address 603: data_out=0x34 (52)
+PASS image_mem address 604: data_out=0x59 (89)
+PASS image_mem address 605: data_out=0x7e (126)
+PASS image_mem address 606: data_out=0xa3 (-93)
+PASS image_mem address 607: data_out=0xc8 (-56)
+PASS image_mem address 608: data_out=0xed (-19)
+PASS image_mem address 609: data_out=0x12 (18)
+PASS image_mem address 610: data_out=0x37 (55)
+PASS image_mem address 611: data_out=0x5c (92)
+PASS image_mem address 612: data_out=0x81 (-127)
+PASS image_mem address 613: data_out=0xa6 (-90)
+PASS image_mem address 614: data_out=0xcb (-53)
+PASS image_mem address 615: data_out=0xf0 (-16)
+PASS image_mem address 616: data_out=0x15 (21)
+PASS image_mem address 617: data_out=0x3a (58)
+PASS image_mem address 618: data_out=0x5f (95)
+PASS image_mem address 619: data_out=0x84 (-124)
+PASS image_mem address 620: data_out=0xa9 (-87)
+PASS image_mem address 621: data_out=0xce (-50)
+PASS image_mem address 622: data_out=0xf3 (-13)
+PASS image_mem address 623: data_out=0x18 (24)
+PASS image_mem address 624: data_out=0x3d (61)
+PASS image_mem address 625: data_out=0x62 (98)
+PASS image_mem address 626: data_out=0x87 (-121)
+PASS image_mem address 627: data_out=0xac (-84)
+PASS image_mem address 628: data_out=0xd1 (-47)
+PASS image_mem address 629: data_out=0xf6 (-10)
+PASS image_mem address 630: data_out=0x1b (27)
+PASS image_mem address 631: data_out=0x40 (64)
+PASS image_mem address 632: data_out=0x65 (101)
+PASS image_mem address 633: data_out=0x8a (-118)
+PASS image_mem address 634: data_out=0xaf (-81)
+PASS image_mem address 635: data_out=0xd4 (-44)
+PASS image_mem address 636: data_out=0xf9 (-7)
+PASS image_mem address 637: data_out=0x1e (30)
+PASS image_mem address 638: data_out=0x43 (67)
+PASS image_mem address 639: data_out=0x68 (104)
+PASS image_mem address 640: data_out=0x8d (-115)
+PASS image_mem address 641: data_out=0xb2 (-78)
+PASS image_mem address 642: data_out=0xd7 (-41)
+PASS image_mem address 643: data_out=0xfc (-4)
+PASS image_mem address 644: data_out=0x21 (33)
+PASS image_mem address 645: data_out=0x46 (70)
+PASS image_mem address 646: data_out=0x6b (107)
+PASS image_mem address 647: data_out=0x90 (-112)
+PASS image_mem address 648: data_out=0xb5 (-75)
+PASS image_mem address 649: data_out=0xda (-38)
+PASS image_mem address 650: data_out=0xff (-1)
+PASS image_mem address 651: data_out=0x24 (36)
+PASS image_mem address 652: data_out=0x49 (73)
+PASS image_mem address 653: data_out=0x6e (110)
+PASS image_mem address 654: data_out=0x93 (-109)
+PASS image_mem address 655: data_out=0xb8 (-72)
+PASS image_mem address 656: data_out=0xdd (-35)
+PASS image_mem address 657: data_out=0x02 (2)
+PASS image_mem address 658: data_out=0x27 (39)
+PASS image_mem address 659: data_out=0x4c (76)
+PASS image_mem address 660: data_out=0x71 (113)
+PASS image_mem address 661: data_out=0x96 (-106)
+PASS image_mem address 662: data_out=0xbb (-69)
+PASS image_mem address 663: data_out=0xe0 (-32)
+PASS image_mem address 664: data_out=0x05 (5)
+PASS image_mem address 665: data_out=0x2a (42)
+PASS image_mem address 666: data_out=0x4f (79)
+PASS image_mem address 667: data_out=0x74 (116)
+PASS image_mem address 668: data_out=0x99 (-103)
+PASS image_mem address 669: data_out=0xbe (-66)
+PASS image_mem address 670: data_out=0xe3 (-29)
+PASS image_mem address 671: data_out=0x08 (8)
+PASS image_mem address 672: data_out=0x2d (45)
+PASS image_mem address 673: data_out=0x52 (82)
+PASS image_mem address 674: data_out=0x77 (119)
+PASS image_mem address 675: data_out=0x9c (-100)
+PASS image_mem address 676: data_out=0xc1 (-63)
+PASS image_mem address 677: data_out=0xe6 (-26)
+PASS image_mem address 678: data_out=0x0b (11)
+PASS image_mem address 679: data_out=0x30 (48)
+PASS image_mem address 680: data_out=0x55 (85)
+PASS image_mem address 681: data_out=0x7a (122)
+PASS image_mem address 682: data_out=0x9f (-97)
+PASS image_mem address 683: data_out=0xc4 (-60)
+PASS image_mem address 684: data_out=0xe9 (-23)
+PASS image_mem address 685: data_out=0x0e (14)
+PASS image_mem address 686: data_out=0x33 (51)
+PASS image_mem address 687: data_out=0x58 (88)
+PASS image_mem address 688: data_out=0x7d (125)
+PASS image_mem address 689: data_out=0xa2 (-94)
+PASS image_mem address 690: data_out=0xc7 (-57)
+PASS image_mem address 691: data_out=0xec (-20)
+PASS image_mem address 692: data_out=0x11 (17)
+PASS image_mem address 693: data_out=0x36 (54)
+PASS image_mem address 694: data_out=0x5b (91)
+PASS image_mem address 695: data_out=0x80 (-128)
+PASS image_mem address 696: data_out=0xa5 (-91)
+PASS image_mem address 697: data_out=0xca (-54)
+PASS image_mem address 698: data_out=0xef (-17)
+PASS image_mem address 699: data_out=0x14 (20)
+PASS image_mem address 700: data_out=0x39 (57)
+PASS image_mem address 701: data_out=0x5e (94)
+PASS image_mem address 702: data_out=0x83 (-125)
+PASS image_mem address 703: data_out=0xa8 (-88)
+PASS image_mem address 704: data_out=0xcd (-51)
+PASS image_mem address 705: data_out=0xf2 (-14)
+PASS image_mem address 706: data_out=0x17 (23)
+PASS image_mem address 707: data_out=0x3c (60)
+PASS image_mem address 708: data_out=0x61 (97)
+PASS image_mem address 709: data_out=0x86 (-122)
+PASS image_mem address 710: data_out=0xab (-85)
+PASS image_mem address 711: data_out=0xd0 (-48)
+PASS image_mem address 712: data_out=0xf5 (-11)
+PASS image_mem address 713: data_out=0x1a (26)
+PASS image_mem address 714: data_out=0x3f (63)
+PASS image_mem address 715: data_out=0x64 (100)
+PASS image_mem address 716: data_out=0x89 (-119)
+PASS image_mem address 717: data_out=0xae (-82)
+PASS image_mem address 718: data_out=0xd3 (-45)
+PASS image_mem address 719: data_out=0xf8 (-8)
+PASS image_mem address 720: data_out=0x1d (29)
+PASS image_mem address 721: data_out=0x42 (66)
+PASS image_mem address 722: data_out=0x67 (103)
+PASS image_mem address 723: data_out=0x8c (-116)
+PASS image_mem address 724: data_out=0xb1 (-79)
+PASS image_mem address 725: data_out=0xd6 (-42)
+PASS image_mem address 726: data_out=0xfb (-5)
+PASS image_mem address 727: data_out=0x20 (32)
+PASS image_mem address 728: data_out=0x45 (69)
+PASS image_mem address 729: data_out=0x6a (106)
+PASS image_mem address 730: data_out=0x8f (-113)
+PASS image_mem address 731: data_out=0xb4 (-76)
+PASS image_mem address 732: data_out=0xd9 (-39)
+PASS image_mem address 733: data_out=0xfe (-2)
+PASS image_mem address 734: data_out=0x23 (35)
+PASS image_mem address 735: data_out=0x48 (72)
+PASS image_mem address 736: data_out=0x6d (109)
+PASS image_mem address 737: data_out=0x92 (-110)
+PASS image_mem address 738: data_out=0xb7 (-73)
+PASS image_mem address 739: data_out=0xdc (-36)
+PASS image_mem address 740: data_out=0x01 (1)
+PASS image_mem address 741: data_out=0x26 (38)
+PASS image_mem address 742: data_out=0x4b (75)
+PASS image_mem address 743: data_out=0x70 (112)
+PASS image_mem address 744: data_out=0x95 (-107)
+PASS image_mem address 745: data_out=0xba (-70)
+PASS image_mem address 746: data_out=0xdf (-33)
+PASS image_mem address 747: data_out=0x04 (4)
+PASS image_mem address 748: data_out=0x29 (41)
+PASS image_mem address 749: data_out=0x4e (78)
+PASS image_mem address 750: data_out=0x73 (115)
+PASS image_mem address 751: data_out=0x98 (-104)
+PASS image_mem address 752: data_out=0xbd (-67)
+PASS image_mem address 753: data_out=0xe2 (-30)
+PASS image_mem address 754: data_out=0x07 (7)
+PASS image_mem address 755: data_out=0x2c (44)
+PASS image_mem address 756: data_out=0x51 (81)
+PASS image_mem address 757: data_out=0x76 (118)
+PASS image_mem address 758: data_out=0x9b (-101)
+PASS image_mem address 759: data_out=0xc0 (-64)
+PASS image_mem address 760: data_out=0xe5 (-27)
+PASS image_mem address 761: data_out=0x0a (10)
+PASS image_mem address 762: data_out=0x2f (47)
+PASS image_mem address 763: data_out=0x54 (84)
+PASS image_mem address 764: data_out=0x79 (121)
+PASS image_mem address 765: data_out=0x9e (-98)
+PASS image_mem address 766: data_out=0xc3 (-61)
+PASS image_mem address 767: data_out=0xe8 (-24)
+PASS image_mem address 768: data_out=0x0d (13)
+PASS image_mem address 769: data_out=0x32 (50)
+PASS image_mem address 770: data_out=0x57 (87)
+PASS image_mem address 771: data_out=0x7c (124)
+PASS image_mem address 772: data_out=0xa1 (-95)
+PASS image_mem address 773: data_out=0xc6 (-58)
+PASS image_mem address 774: data_out=0xeb (-21)
+PASS image_mem address 775: data_out=0x10 (16)
+PASS image_mem address 776: data_out=0x35 (53)
+PASS image_mem address 777: data_out=0x5a (90)
+PASS image_mem address 778: data_out=0x7f (127)
+PASS image_mem address 779: data_out=0xa4 (-92)
+PASS image_mem address 780: data_out=0xc9 (-55)
+PASS image_mem address 781: data_out=0xee (-18)
+PASS image_mem address 782: data_out=0x13 (19)
+PASS image_mem address 783: data_out=0x38 (56)
+PASS image_mem: write enable low preserves address 783.
+PASS image_mem address 783: data_out=0x38 (56)
+PASS image_mem address 0: data_out=0x0d (13)
+
+ALL IMAGE MEMORY TESTS PASSED (787 checks)
+$finish called at time : 23556 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_image_mem.v" Line 131
+
+--------------------------------------------------------------------------------
+10. WEIGHT MEMORY (tb_weight_mem.v)
+--------------------------------------------------------------------------------
+WEIGHT MEMORY TESTBENCH
+========================================
+Expected memory depth: 25408 entries
+Required file: weights.mem
+PASS: All 25408 reference entries contain known 8-bit values.
+Signed-data distribution: negative=11955 zero=644 positive=12809
+
+Checking memory boundaries and layer boundary...
+
+Checking all 25408 addresses sequentially...
+Checking nonsequential address accesses...
+
+========================================
+Total comparison errors: 0
+PASS: ALL WEIGHT MEMORY TESTS PASSED
+========================================
+$finish called at time : 254196 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_weight_mem.v" Line 152
+
+--------------------------------------------------------------------------------
+11. UART TX (tb_uart_tx.v)
+--------------------------------------------------------------------------------
+UART TX TESTBENCH STARTED
+==========================================
+CLK_PER_BIT = 868
+Clock period = 10 ns
+UART bit period = 8680 ns
+
+TEST 1: Checking reset behaviour
+PASS: Reset initialized the transmitter correctly.
+
+------------------------------------------
+TEST 1: Transmitting 0x00
+------------------------------------------
+PASS: Frame 0x00 transmitted and checked.
+
+------------------------------------------
+TEST 2: Transmitting 0xff
+------------------------------------------
+PASS: Frame 0xff transmitted and checked.
+
+------------------------------------------
+TEST 3: Transmitting 0x55
+------------------------------------------
+PASS: Frame 0x55 transmitted and checked.
+
+------------------------------------------
+TEST 4: Transmitting 0xaa
+------------------------------------------
+PASS: Frame 0xaa transmitted and checked.
+
+------------------------------------------
+TEST 5: Transmitting 0xa3
+------------------------------------------
+PASS: Frame 0xa3 transmitted and checked.
+
+------------------------------------------
+TEST 6: Transmitting 0x96
+------------------------------------------
+PASS: Frame 0x96 transmitted and checked.
+
+------------------------------------------
+TEST 7: Transmitting 0xc7
+------------------------------------------
+PASS: Frame 0xc7 transmitted and checked.
+
+------------------------------------------
+TEST 8: Transmitting 0x01
+------------------------------------------
+PASS: Frame 0x01 transmitted and checked.
+
+------------------------------------------
+TEST 9: Transmitting 0x80
+------------------------------------------
+PASS: Frame 0x80 transmitted and checked.
+
+------------------------------------------
+TEST 10: Transmitting 0x3c
+------------------------------------------
+INFO: Issued tx_start=1 while transmitter was busy.
+PASS: Frame 0x3c transmitted and checked.
+
+------------------------------------------
+TEST 11: Transmitting 0x5a
+------------------------------------------
+PASS: Frame 0x5a transmitted and checked.
+
+------------------------------------------
+TEST 9: Reset during transmission
+------------------------------------------
+INFO: Transmission started; reset will interrupt the frame.
+PASS: Reset interrupted transmission and restored IDLE.
+PASS: Transmitter remained idle after reset release.
+
+------------------------------------------
+TEST 12: Transmitting 0x69
+------------------------------------------
+PASS: Frame 0x69 transmitted and checked.
+
+==========================================
+       ALL UART TX TESTS PASSED
+==========================================
+Frame tests completed : 12
+TX busy rising edges  : 13
+Total errors          : 0
+==========================================
+$finish called at time : 1154850 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_uart_tx.v" Line 907
+
+--------------------------------------------------------------------------------
+12. UART RX (tb_uart_rx.v)
+--------------------------------------------------------------------------------
+UART RX TESTBENCH STARTED
+CLK_PER_BIT=32, clock period=10 ns, bit period=320 ns
+====================================================
+PASS: Reset outputs initialized correctly.
+TEST 1: valid frame 0x00
+PASS: 0x00 received correctly with a one-cycle valid pulse
+TEST 2: valid frame 0xff
+PASS: 0xff received correctly with a one-cycle valid pulse
+TEST 3: valid frame 0x55
+PASS: 0x55 received correctly with a one-cycle valid pulse
+TEST 4: valid frame 0xaa
+PASS: 0xaa received correctly with a one-cycle valid pulse
+TEST 5: valid frame 0xa3
+PASS: 0xa3 received correctly with a one-cycle valid pulse
+TEST 6: valid frame 0x96
+PASS: 0x96 received correctly with a one-cycle valid pulse
+TEST 7: valid frame 0x01
+PASS: 0x01 received correctly with a one-cycle valid pulse
+TEST 8: valid frame 0x02
+PASS: 0x02 received correctly with a one-cycle valid pulse
+TEST 9: valid frame 0x04
+PASS: 0x04 received correctly with a one-cycle valid pulse
+TEST 10: valid frame 0x08
+PASS: 0x08 received correctly with a one-cycle valid pulse
+TEST 11: valid frame 0x10
+PASS: 0x10 received correctly with a one-cycle valid pulse
+TEST 12: valid frame 0x20
+PASS: 0x20 received correctly with a one-cycle valid pulse
+TEST 13: valid frame 0x40
+PASS: 0x40 received correctly with a one-cycle valid pulse
+TEST 14: valid frame 0x80
+PASS: 0x80 received correctly with a one-cycle valid pulse
+TEST 15: false-start glitch rejection
+PASS: Short false start rejected.
+TEST 16: invalid stop-bit rejection
+PASS: Invalid stop bit did not generate rx_valid.
+PASS: rx_data retained its previous value.
+
+====================================================
+ALL UART RX TESTS PASSED
+Valid pulses observed : 14
+rx_valid high cycles  : 14
+Errors                : 0
+====================================================
+$finish called at time : 55250 ns : File "C:/VivadoProjects/mnist_accelerator/mnist_accelerator.srcs/sim_1/imports/TB/tb_uart_rx.v" Line 276
+================================================================================
+                            END OF UNIT TEST LOGS
+================================================================================
