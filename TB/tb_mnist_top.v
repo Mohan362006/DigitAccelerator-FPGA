@@ -1,10 +1,10 @@
-`timescale 1ns/1ps
+ `timescale 1ns/1ps
 
 // Self-checking integration testbench for mnist_top.
 module tb_mnist_top;
 
-    localparam integer CLK_PERIOD_NS = 20;
-    localparam integer CLK_PER_BIT   = 434;
+    localparam integer CLK_PERIOD_NS = 10;
+    localparam integer CLK_PER_BIT   = 868;
     localparam integer HALF_BIT      = CLK_PER_BIT / 2;
     localparam integer IMAGE_BYTES   = 784;
     localparam integer EXPECTED_DIGIT = 7;
@@ -44,7 +44,7 @@ module tb_mnist_top;
     initial clk = 1'b0;
     always #(CLK_PERIOD_NS / 2) clk = ~clk;
 
-    always @(posedge clk) begin
+    always @(posedge dut.clk_50) begin
         #1;
         if (rst) begin
             previous_done = 1'b0;

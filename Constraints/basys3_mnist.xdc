@@ -1,4 +1,4 @@
-############################################################
+ ############################################################
 # MNIST FPGA Accelerator
 # Board: Digilent Basys 3
 # FPGA: Artix-7
@@ -13,10 +13,9 @@
 set_property -dict {PACKAGE_PIN W5 IOSTANDARD LVCMOS33} \
     [get_ports {clk}]
 
-create_clock -add -name sys_clk_pin \
-    -period 20.000 -waveform {0.000 10.000} \
+ create_clock -add -name sys_clk_pin \
+    -period 10.000 -waveform {0.000 5.000} \
     [get_ports {clk}]
-
 
 ############################
 # 2. RESET - CENTER BUTTON
@@ -132,4 +131,4 @@ set_property -dict {PACKAGE_PIN V14 IOSTANDARD LVCMOS33} \
 
 ############################################################
 # END OF CONSTRAINTS
-############################################################
+###########################################################

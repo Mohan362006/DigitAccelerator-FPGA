@@ -1,36 +1,24 @@
-
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 19.10.2026 20:20:53
-// Design Name: 
-// Module Name: mnist_top
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
-
-`timescale 1ns/1ps
+ `timescale 1ns/1ps
 
 module mnist_top (
-    input  wire       clk,
-    input  wire       rst,
+    input  wire       clk,          // Physical 100 MHz from board
+    input  wire       rst,          // Physical Reset button
     input  wire       uart_rx_pin,
     output wire       uart_tx_pin,
     output wire [6:0] seg,
     output wire [3:0] an,
     output wire [7:0] led
 );
+
+    // --- Pure Verilog Clock Divider (100 MHz -> 50 MHz) ---
+    reg clk_50_reg = 0;
+    always @(posedge clk) begin
+        clk_50_reg <= ~clk_50_reg;
+    end
+    wire clk_50 = clk_50_reg;
+    
+    // We no longer need the MMCM lock signal, just pass reset through
+    wire rst_50 = rst;
 
     // --- UART Signals ---
     wire [7:0] rx_data;
@@ -74,9 +62,9 @@ module mnist_top (
 
     localparam [2:0] TX_IDLE=3'd0, TX_START=3'd1, TX_BUSY=3'd2, TX_WAIT=3'd3;
 
-    // Busy flag protects image_mem
-    always @(posedge clk) begin
-        if (rst) fsm_busy <= 1'b0;
+    // Busy flag protects image_mem (Runs on clk_50)
+    always @(posedge clk_50) begin
+        if (rst_50) fsm_busy <= 1'b0;
         else if (start) fsm_busy <= 1'b1;
         else if (done) fsm_busy <= 1'b0;
     end
@@ -84,64 +72,67 @@ module mnist_top (
     assign start = rx_valid && (byte_count == 10'd783) && !fsm_busy;
     assign image_write = rx_valid && (byte_count < 10'd784) && !fsm_busy;
 
-    always @(posedge clk) begin
-        if (rst) byte_count <= 10'd0;
+    always @(posedge clk_50) begin
+        if (rst_50) byte_count <= 10'd0;
         else if (rx_valid && !fsm_busy) begin
             if (byte_count == 10'd783) byte_count <= 10'd0;
             else byte_count <= byte_count + 10'd1;
         end
     end
 
-    // --- Instantiations ---
-    uart_rx u_uart_rx (
-        .clk(clk), .rst(rst), .rx_line(uart_rx_pin), 
+    // --- Instantiations (ALL RUN ON clk_50) ---
+    uart_rx #(
+        .CLK_PER_BIT(434)
+    ) u_uart_rx (
+        .clk(clk_50), .rst(rst_50), .rx_line(uart_rx_pin), 
         .rx_data(rx_data), .rx_valid(rx_valid)
     );
     
-    uart_tx u_uart_tx (
-        .clk(clk), .rst(rst), .tx_start(tx_start), .tx_data(tx_data), 
+    uart_tx #(
+        .CLK_PER_BIT(434)
+    ) u_uart_tx (
+        .clk(clk_50), .rst(rst_50), .tx_start(tx_start), .tx_data(tx_data), 
         .tx_line(uart_tx_pin), .tx_busy(tx_busy)
     );
 
     control_fsm u_control_fsm (
-        .clk(clk), .rst(rst), .start(start),
+        .clk(clk_50), .rst(rst_50), .start(start),
         .mac_enable(mac_enable), .mac_clear(mac_clear), .hidden_we(hidden_we),
         .l2_store(l2_store), .done(done), .layer_sel(layer_sel),
         .pixel_addr(pixel_addr), .weight_addr(weight_addr), .neuron_idx(neuron_idx),
         .hidden_addr_w(hidden_addr_w), .hidden_addr_r(hidden_addr_r)
     );
 
-    // NEW: Cycle Counter Instantiation
     cycle_counter u_cycle_counter (
-        .clk(clk), .rst(rst), 
+        .clk(clk_50), .rst(rst_50), 
         .start_count(start), 
         .stop_count(done), 
         .cycle_count(cycle_count)
     );
 
     image_mem u_image_mem (
-        .clk(clk), .we(image_write), .addr_w(byte_count), .addr_r(pixel_addr), 
+        .clk(clk_50), .we(image_write), .addr_w(byte_count), .addr_r(pixel_addr), 
         .data_in(rx_data), .data_out(image_data)
     );
     
     weight_mem u_weight_mem (
-        .clk(clk), .addr(weight_addr), .data_out(weight_data)
+        .clk(clk_50), .addr(weight_addr), .data_out(weight_data)
     );
 
     wire [5:0] bias_addr = layer_sel ? (neuron_idx + 6'd32) : neuron_idx;
     bias_mem u_bias_mem (
-        .clk(clk), .addr(bias_addr), .data_out(bias_data)
+        .clk(clk_50), .addr(bias_addr), .data_out(bias_data)
     );
 
     hidden_mem u_hidden_mem (
-        .clk(clk), .we(hidden_we), .addr_w(hidden_addr_w), .addr_r(hidden_addr_r), 
+        .clk(clk_50), .we(hidden_we), .addr_w(hidden_addr_w), .addr_r(hidden_addr_r), 
         .data_in(hidden_data_in), .data_out(hidden_data)
     );
 
     assign mac_pixel_in = layer_sel ? hidden_data : image_data;
     
     mac_unit u_mac_unit (
-        .clk(clk), .rst(rst), .clear(mac_clear), .enable(mac_enable), 
+        .clk(clk_50), .rst(rst_50), .clear(mac_clear), .enable(mac_enable), 
         .pixel_val(mac_pixel_in), .weight_val(weight_data), .result(mac_result)
     );
 
@@ -154,8 +145,8 @@ module mnist_top (
     // Layer 2 Bias
     assign l2_acc = mac_result + ($signed(bias_data) * 20'sd4);
 
-    always @(posedge clk) begin
-        if (rst) begin
+    always @(posedge clk_50) begin
+        if (rst_50) begin
             for (j = 0; j < 10; j = j + 1) logits[j] <= 20'sd0;
         end else if (l2_store) begin
             logits[neuron_idx[3:0]] <= l2_acc;
@@ -169,15 +160,23 @@ module mnist_top (
         end
     endgenerate
 
-    argmax u_argmax (.data_in(logits_bus), .index_out(predicted_digit));
-    seven_seg_driver u_seven_seg_driver (.clk(clk), .rst(rst), .digit_in(predicted_digit), .seg(seg), .an(an));
+    argmax u_argmax (
+        .data_in(logits_bus), .index_out(predicted_digit)
+    );
+    
+    seven_seg_driver #(
+        .CLK_FREQ(50_000_000),
+        .REFRESH_RATE(1000)
+    ) u_seven_seg_driver (
+        .clk(clk_50), .rst(rst_50), .digit_in(predicted_digit), .seg(seg), .an(an)
+    );
 
     // Debug LEDs: [3:0] digit, [7] busy, [6] done
     assign led = {fsm_busy, done, 2'b00, predicted_digit};
 
     // --- UART TX FSM ---
-    always @(posedge clk) begin
-        if (rst) begin
+    always @(posedge clk_50) begin
+        if (rst_50) begin
             tx_state <= TX_IDLE; tx_count <= 2'd0; tx_byte <= 8'h00; tx_start_reg <= 1'b0;
         end else begin
             tx_start_reg <= 1'b0;
@@ -206,3 +205,5 @@ module mnist_top (
         end
     end
 endmodule
+
+ 
