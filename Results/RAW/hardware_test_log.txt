@@ -1,0 +1,44 @@
+Opening COM5 at 115200 8N1...
+Waiting 2s for the board to settle...
+  Idx | True | Ref |  HW | Cycles | FPGA time (us) | Ref match | Correct | Status
+---------------------------------------------------------------------------------
+    0 |    7 |   7 |   7 |  25492 |         509.84 |       YES |     YES | OK
+    1 |    2 |   2 |   2 |  25492 |         509.84 |       YES |     YES | OK
+    2 |    1 |   1 |   1 |  25492 |         509.84 |       YES |     YES | OK
+    3 |    0 |   0 |   0 |  25492 |         509.84 |       YES |     YES | OK
+    4 |    4 |   4 |   4 |  25492 |         509.84 |       YES |     YES | OK
+    5 |    1 |   1 |   1 |  25492 |         509.84 |       YES |     YES | OK
+    6 |    4 |   4 |   4 |  25492 |         509.84 |       YES |     YES | OK
+    7 |    9 |   9 |   9 |  25492 |         509.84 |       YES |     YES | OK
+    8 |    5 |   6 |   6 |  25492 |         509.84 |       YES |      NO | OK
+    9 |    9 |   9 |   9 |  25492 |         509.84 |       YES |     YES | OK
+   10 |    0 |   0 |   0 |  25492 |         509.84 |       YES |     YES | OK
+   11 |    6 |   6 |   6 |  25492 |         509.84 |       YES |     YES | OK
+   12 |    9 |   9 |   9 |  25492 |         509.84 |       YES |     YES | OK
+   13 |    0 |   0 |   0 |  25492 |         509.84 |       YES |     YES | OK
+   14 |    1 |   1 |   1 |  25492 |         509.84 |       YES |     YES | OK
+   15 |    5 |   5 |   5 |  25492 |         509.84 |       YES |     YES | OK
+   16 |    9 |   9 |   9 |  25492 |         509.84 |       YES |     YES | OK
+   17 |    7 |   7 |   7 |  25492 |         509.84 |       YES |     YES | OK
+   18 |    3 |   3 |   3 |  25492 |         509.84 |       YES |     YES | OK
+   61 |    8 |   8 |   8 |  25492 |         509.84 |       YES |     YES | OK
+
+================================================================
+Images in run        : 20
+Successful inferences: 20
+Failed / skipped     : 0
+
+Accuracy (successful inferences only)
+  Hardware vs Reference agreement          : 20/20 = 100.00%
+  Hardware classification accuracy (label) : 19/20 = 95.00%
+
+FPGA computation time (from the cycle counter, 50 MHz clock)
+  Average cycles : 25492.0  (min 25492, max 25492)
+  Average time   : 509.84 us
+
+Total UART communication time (host-measured: send + FPGA compute + receive)
+  Average round trip     : 75.44 ms
+  Theoretical wire floor : 68.32 ms (787 bytes x 10 bits @ 115200 baud)
+  FPGA compute share     : 0.676% of the round trip
+Saved results to results\raw\hardware_test_log.csv
+(.venv) PS C:\projects\Digit-recognition-accelerator-using-FPGA> 
