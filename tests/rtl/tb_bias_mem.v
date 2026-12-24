@@ -24,10 +24,10 @@ module tb_bias_mem;
     initial clk = 1'b0;
     always #(CLK_PERIOD_NS/2) clk = ~clk;
 
-    // The DUT loads biases.mem itself. Load the same exported
+    // The DUT loads data/weights/biases.mem itself. Load the same exported
     // file as an independent reference for checking each address.
     initial begin
-        $readmemh("biases.mem", expected_mem);
+        $readmemh("data/weights/biases.mem", expected_mem);
     end
 
     task read_and_check;
@@ -41,7 +41,7 @@ module tb_bias_mem;
             checks = checks + 1;
 
             if ((^expected_mem[target_addr]) === 1'bx) begin
-                $display("FAIL: Reference bias at address %0d is unknown. Check biases.mem.", target_addr);
+                $display("FAIL: Reference bias at address %0d is unknown. Check data/weights/biases.mem.", target_addr);
                 errors = errors + 1;
             end else if (data_out !== expected_mem[target_addr]) begin
                 $display("FAIL bias_mem address %0d: expected 0x%02h (%0d), got 0x%02h (%0d)",
@@ -63,7 +63,7 @@ module tb_bias_mem;
 
         $display("==============================================");
         $display("BIAS MEMORY TESTBENCH STARTED");
-        $display("Requires biases.mem with 42 signed 8-bit hex entries.");
+        $display("Requires data/weights/biases.mem with 42 signed 8-bit hex entries.");
         $display("==============================================");
 
         // Allow both the DUT and reference $readmemh calls to finish.

@@ -14,7 +14,7 @@ Installation (Windows / Linux / macOS):
     pip install pyserial numpy matplotlib
   (matplotlib is only needed for --demo; the script still runs without it.)
 
-Usage (run from the project root, the folder that contains data/ and results/):
+Usage (run from the project root):
     python host_uart.py --port COM3              # test every image in the manifest
     python host_uart.py --port COM3 --demo       # first image only, with plot
     python host_uart.py --port COM3 --recover    # try to resync after a UART failure
@@ -73,9 +73,10 @@ DRAIN_QUIET_S = 0.2        # line must be silent this long to count as drained
 DRAIN_MAX_S = 5.0          # give up on a line that never goes quiet
 PROBE_TIMEOUT_S = 0.03     # per-byte wait during resync (USB-UART latency)
 
-MANIFEST_PATH = os.path.join("data", "images", "debug_images.csv")
-X_TEST_PATH = os.path.join("data", "reference", "x_test.npy")
-LOG_PATH = os.path.join("results", "raw", "hardware_test_log.csv")
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+MANIFEST_PATH = os.path.join(REPO_ROOT, "data", "input-vectors", "debug_images.csv")
+X_TEST_PATH = os.path.join(REPO_ROOT, "data", "model", "x_test.npy")
+LOG_PATH = os.path.join(REPO_ROOT, "results", "hardware-validation", "hardware_test_log.csv")
 
 MANIFEST_COLUMNS = ("image_index", "true_label", "reference_prediction", "mem_file")
 LOG_COLUMNS = (

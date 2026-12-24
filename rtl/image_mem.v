@@ -13,7 +13,7 @@ module image_mem (
     (* ram_style = "block" *) reg signed [7:0] mem [0:783];
 
     initial begin
-        $readmemh("image_0.mem", mem);
+        $readmemh("data/input-vectors/image_0.mem", mem);
     end
 
     always @(posedge clk) begin

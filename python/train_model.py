@@ -15,7 +15,8 @@ OUTPUT_SIZE = 10
 EPOCHS = 10
 BATCH_SIZE = 128
 VALIDATION_SPLIT = 0.1
-REFERENCE_DIR = Path("../data/reference")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REFERENCE_DIR = REPO_ROOT / "data" / "model"
 
 
 def main():

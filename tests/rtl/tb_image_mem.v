@@ -85,8 +85,8 @@ module tb_image_mem;
         $display("==============================================");
         $display("IMAGE MEMORY TESTBENCH STARTED");
         $display("Depth=784, signed data width=8 bits");
-        $display("Note: image_mem RTL calls $readmemh(\"image_0.mem\", mem).");
-        $display("Keep image_0.mem available in the simulator working directory.");
+        $display("Note: image_mem RTL calls $readmemh(\"data/input-vectors/image_0.mem\", mem).");
+        $display("Keep data/input-vectors/image_0.mem available in the simulator working directory.");
         $display("This test overwrites all 784 entries with a deterministic pattern.");
         $display("==============================================");
 

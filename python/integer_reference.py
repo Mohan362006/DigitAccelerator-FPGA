@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np
 
 
-REFERENCE_DIR = Path("../data/reference")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REFERENCE_DIR = REPO_ROOT / "data" / "model"
 ACC_BITS = 20
 ACC_MAX = (1 << (ACC_BITS - 1)) - 1
 ACC_MIN = -(1 << (ACC_BITS - 1))

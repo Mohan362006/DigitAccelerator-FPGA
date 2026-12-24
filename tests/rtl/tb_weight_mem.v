@@ -11,7 +11,7 @@ module tb_weight_mem;
     // Independent reference array loaded from the same parameter
     // file. It lets the testbench check DUT address selection and
     // synchronous read timing. It does NOT independently validate
-    // that weights.mem contains the correct trained parameters.
+    // that data/weights/weights.mem contains the correct trained parameters.
     reg signed [7:0] reference_mem [0:DEPTH-1];
 
     integer i;
@@ -74,12 +74,12 @@ module tb_weight_mem;
         $display("       WEIGHT MEMORY TESTBENCH");
         $display("========================================");
         $display("Expected memory depth: %0d entries", DEPTH);
-        $display("Required file: weights.mem");
+        $display("Required file: data/weights/weights.mem");
 
-        // The DUT also runs $readmemh("weights.mem", mem).
+        // The DUT also runs $readmemh("data/weights/weights.mem", mem).
         // The file must be available in the simulator's working
         // directory or at the path configured for the simulation.
-        $readmemh("weights.mem", reference_mem);
+        $readmemh("data/weights/weights.mem", reference_mem);
 
         // Allow the initial memory-loading operations to complete.
         #1;
@@ -89,7 +89,7 @@ module tb_weight_mem;
         for (i = 0; i < DEPTH; i = i + 1) begin
             if ((^reference_mem[i]) === 1'bx) begin
                 $display("");
-                $display("FAIL: weights.mem has an unknown/uninitialized entry.");
+                $display("FAIL: data/weights/weights.mem has an unknown/uninitialized entry.");
                 $display("First detected address: %0d", i);
                 $display("Check the file path and ensure it contains %0d valid entries.",
                          DEPTH);

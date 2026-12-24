@@ -6,8 +6,9 @@ from pathlib import Path
 import numpy as np
 
 
-REFERENCE_DIR = Path("../data/reference")
-DATA_WEIGHTS_DIR = Path("../data/weights")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REFERENCE_DIR = REPO_ROOT / "data" / "model"
+DATA_WEIGHTS_DIR = REPO_ROOT / "data" / "weights"
 Q_MIN = -128
 Q_MAX = 127
 W1_SCALE = 128

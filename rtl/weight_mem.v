@@ -10,7 +10,7 @@ module weight_mem (
     (* ram_style = "block" *) reg signed [7:0] mem [0:25407];
 
     initial begin
-        $readmemh("weights.mem", mem);
+        $readmemh("data/weights/weights.mem", mem);
     end
 
     always @(posedge clk) begin

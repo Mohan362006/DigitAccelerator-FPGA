@@ -32,7 +32,7 @@ module bias_mem (
     reg signed [7:0] mem [0:41];
 
     initial begin
-        $readmemh("biases.mem", mem);
+        $readmemh("data/weights/biases.mem", mem);
     end
 
     always @(posedge clk) begin

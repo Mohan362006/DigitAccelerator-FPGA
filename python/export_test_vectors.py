@@ -6,8 +6,9 @@ from pathlib import Path
 import numpy as np
 
 
-REFERENCE_DIR = Path("../data/reference")
-IMAGES_DIR = Path("../data/images")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REFERENCE_DIR = REPO_ROOT / "data" / "model"
+IMAGES_DIR = REPO_ROOT / "data" / "input-vectors"
 NUM_DEBUG_IMAGES = 20
 INPUT_SCALE = 128
 

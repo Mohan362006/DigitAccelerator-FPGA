@@ -13,7 +13,7 @@ module tb_mnist_top;
     localparam [6:0] SEG_7 = 7'b1111000;
 
     // Changed to standard filename for Vivado simulation directory
-    localparam IMAGE_PATH = "image_0.mem";
+    localparam IMAGE_PATH = "data/input-vectors/image_0.mem";
 
     reg clk;
     reg rst;
