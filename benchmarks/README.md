@@ -1,11 +1,3 @@
-# Benchmarks: 20-image validation and Edge AI comparison
-
-This directory contains only the benchmark analysis requested for the completed project:
-
-1. the selected **20-image hardware validation result**, and
-2. the tangible difference between this FPGA-based **Edge AI** design and a conventional **Cloud AI** inference deployment.
-
-The broader software, synthesis, timing, power, resource, and verification evidence is kept in [`../results/`](../results/).
 
 ## 1. Twenty-image hardware validation
 
