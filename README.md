@@ -81,7 +81,3 @@ Inputs, first-layer weights/biases, and second-layer weights/biases are stored a
 ## Scope and limitations
 
 The 20-image hardware run is a validation sample, not a replacement for a full MNIST test-set evaluation. UART framing is intentionally minimal: the host sends 784 bytes and receives three response bytes, with no header or checksum. The final reports distinguish FPGA compute time, UART transfer time, on-chip power estimation, and USB-input board power.
-
-## License
-
-No license has been added yet. Add an appropriate license before redistributing the source for reuse.
