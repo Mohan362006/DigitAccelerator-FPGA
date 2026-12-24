@@ -6,8 +6,8 @@ A completed Verilog implementation of a quantized **784 → 32 → 10** MNIST mu
 
 If you are reviewing the project, begin with:
 
-1. [`benchmarks/`](benchmarks/) — the headline software, hardware, latency, UART, timing, power, and resource measurements.
-2. [`results/`](results/) — the evidence files grouped into hardware validation, synthesis/implementation, and verification.
+1. [`benchmarks/`](benchmarks/) — the 20-image hardware analysis and the tangible Edge AI versus Cloud AI comparison.
+2. [`results/`](results/) — the broader software, hardware, synthesis, timing, power, resource, and verification evidence.
 3. [`tests/`](tests/) — the RTL testbench inventory and simulation guidance.
 4. [`docs/reproducibility.md`](docs/reproducibility.md) — the recommended order for reproducing the software and RTL checks.
 
@@ -35,14 +35,14 @@ The design performs MNIST inference using signed 8-bit fixed-point values and an
 - Synthesis utilization: **627 LUTs, 367 FFs, 8.5 BRAM, and 1 DSP48**.
 - Timing closure: **WNS +8.661 ns, TNS 0**.
 
-The Vivado power report and the whole-board USB-input measurement are different quantities: the routed report estimates approximately **0.093 W on-chip power**, while project hardware notes report approximately **1.5 W at USB input**.
+The Vivado power report and the whole-board USB-input measurement are different quantities: the routed report estimates approximately **0.093 W on-chip power**, while project hardware notes report approximately **1.5 W at USB input**. Detailed metrics are collected in [`results/README.md`](results/README.md).
 
 ## Repository layout
 
 ```text
 .
-├── benchmarks/              # headline metrics, scope, and comparison guidance
-├── results/                 # final evidence, grouped by result type
+├── benchmarks/              # 20-image analysis and Edge AI vs Cloud AI comparison
+├── results/                 # broader evidence, grouped by result type
 │   ├── hardware-validation/
 │   ├── synthesis/
 │   └── verification/
